@@ -55,7 +55,7 @@
       border-radius: 16px;
       padding: 30px 26px;
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       box-shadow: 0 10px 25px rgba(0, 91, 127, 0.08);
     }
 
@@ -93,7 +93,7 @@
       box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
 
-    .form-group { margin-bottom: 14px; }
+    .form-group { margin-bottom: 13px; }
     .form-group label {
       display: block; font-size: 0.82rem; font-weight: 600;
       margin-bottom: 5px; color: var(--text-main);
@@ -112,13 +112,13 @@
     /* ========================================= */
     #app-screen {
       display: none;
-      padding-bottom: 82px;
+      padding-bottom: 84px;
     }
 
     header {
       background-color: var(--primary);
       color: #ffffff;
-      padding: 15px 24px;
+      padding: 14px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -136,10 +136,24 @@
       font-weight: 700; font-size: 1.15rem;
     }
     .brand-title { font-size: 1.1rem; font-weight: 700; margin: 0; }
+
+    .header-right { display: flex; align-items: center; gap: 8px; }
     .ods-pill {
       background-color: rgba(255,255,255,0.16); color: #ffffff;
-      padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      padding: 4px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
     }
+    .btn-header-logout {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #ffffff;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-header-logout:hover { background: rgba(255,255,255,0.25); }
 
     main {
       max-width: 820px;
@@ -180,7 +194,7 @@
 
     /* Chat RAG */
     .chat-box {
-      height: 410px;
+      height: 400px;
       overflow-y: auto;
       padding: 14px;
       background: #f8fafc;
@@ -287,22 +301,59 @@
     }
     .btn-primary:hover { background: var(--primary-hover); }
 
-    /* Tarjeta de Emergencia SAMU 106 */
+    /* Tarjeta con Múltiples Números de Emergencia */
     .emergency-card {
       background-color: var(--alert-bg);
       border: 1px solid var(--alert-border);
       border-radius: 12px;
-      padding: 16px 18px;
+      padding: 18px;
     }
-    .emergency-card h4 { margin: 0 0 4px 0; color: var(--alert-btn); font-size: 1em; }
-    .emergency-card p { margin: 0 0 12px 0; color: var(--text-main); font-size: 0.88em; }
-    .btn-samu {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; background-color: var(--alert-btn); color: #ffffff;
-      text-decoration: none; font-weight: 700; padding: 12px;
-      border-radius: 8px; font-size: 0.95em; transition: 0.2s;
+    .emergency-card h4 { margin: 0 0 4px 0; color: var(--alert-btn); font-size: 1.02em; }
+    .emergency-card p { margin: 0 0 14px 0; color: var(--text-main); font-size: 0.88em; }
+
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 9px;
     }
-    .btn-samu:hover { background-color: #7f1d1d; }
+
+    .btn-emerg-call {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #ffffff;
+      border: 1px solid #fecaca;
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.86em;
+      transition: 0.2s;
+    }
+    .btn-emerg-call:hover {
+      background-color: #fee2e2;
+      border-color: #f87171;
+    }
+    .btn-emerg-call.main-call {
+      grid-column: 1 / -1;
+      background-color: var(--alert-btn);
+      border-color: var(--alert-btn);
+      color: #ffffff;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      padding: 12px;
+      font-size: 0.95em;
+    }
+    .btn-emerg-call.main-call:hover { background-color: #7f1d1d; }
+    .emerg-num {
+      background: var(--alert-bg);
+      color: var(--alert-btn);
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.9em;
+    }
 
     /* Apartado Recordatorios */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
@@ -444,11 +495,11 @@
       <button type="submit" class="btn-primary" style="width:100%; margin-top:4px;">Entrar a mi cuenta</button>
     </form>
 
-    <!-- Formulario Registrarse -->
+    <!-- Formulario Registrarse (con verificación de contraseña) -->
     <form id="form-register" style="display:none;" onsubmit="registrarUsuario(event)">
       <div class="form-group">
-        <label>Nombre</label>
-        <input type="text" id="reg-name" placeholder="Tu nombre (ej. Diana)" required>
+        <label>Nombre completo</label>
+        <input type="text" id="reg-name" placeholder="Ingresa tu nombre" required>
       </div>
       <div class="form-group">
         <label>Correo electrónico</label>
@@ -456,7 +507,11 @@
       </div>
       <div class="form-group">
         <label>Contraseña</label>
-        <input type="password" id="reg-pass" placeholder="Crea una contraseña" required>
+        <input type="password" id="reg-pass" placeholder="Mínimo 4 caracteres" minlength="4" required>
+      </div>
+      <div class="form-group">
+        <label>Verificar contraseña</label>
+        <input type="password" id="reg-pass-confirm" placeholder="Repite tu contraseña" minlength="4" required>
       </div>
       <button type="submit" class="btn-primary" style="width:100%; margin-top:4px;">Crear cuenta y entrar</button>
     </form>
@@ -472,11 +527,14 @@
       <div class="brand-icon">+</div>
       <h1 class="brand-title">MedRAG Clinical</h1>
     </div>
-    <span class="ods-pill">ODS 3 · Salud Confiable</span>
+    <div class="header-right">
+      <span class="ods-pill">ODS 3</span>
+      <button class="btn-header-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
   </header>
 
   <main>
-    <!-- 1. INICIO: CHAT RAG + TARJETAS DENTRO + EMERGENCIA SAMU -->
+    <!-- 1. INICIO: CHAT RAG + TARJETAS DENTRO + EMERGENCIAS -->
     <section id="view-inicio" class="view-section active">
       <div class="welcome-box">
         <h2 id="saludo-usuario">Hola</h2>
@@ -542,12 +600,31 @@
         </div>
       </div>
 
+      <!-- Bloque con Múltiples Números de Emergencia -->
       <div class="emergency-card">
         <h4>¿Es una emergencia?</h4>
-        <p>No esperes una respuesta de la app. Llama gratis al SAMU.</p>
-        <a href="tel:106" class="btn-samu">
-          <span>📞 Llamar al 106</span>
-        </a>
+        <p>No esperes una respuesta de la app. Comunícate directamente con las líneas gratuitas de atención:</p>
+        <div class="emergency-grid">
+          <a href="tel:106" class="btn-emerg-call main-call">
+            <span>📞 Llamar al 106 · SAMU (Ambulancia)</span>
+          </a>
+          <a href="tel:113" class="btn-emerg-call">
+            <span><strong>Línea Salud MINSA</strong> (24h)</span>
+            <span class="emerg-num">113</span>
+          </a>
+          <a href="tel:116" class="btn-emerg-call">
+            <span><strong>Bomberos Voluntarios</strong></span>
+            <span class="emerg-num">116</span>
+          </a>
+          <a href="tel:107" class="btn-emerg-call">
+            <span><strong>EsSalud en Línea</strong></span>
+            <span class="emerg-num">107</span>
+          </a>
+          <a href="tel:105" class="btn-emerg-call">
+            <span><strong>Policía Nacional</strong></span>
+            <span class="emerg-num">105</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -642,7 +719,7 @@
 
         <h3 class="settings-group-title">Cuenta</h3>
         <p class="legal-desc" id="info-cuenta-correo" style="margin-bottom:10px;">
-          Sesión iniciada como usuario@correo.com
+          Sesión iniciada
         </p>
         <button class="btn-outline full" onclick="borrarHistorial()">Borrar historial guardado en el dispositivo</button>
         <button class="btn-outline full danger" onclick="cerrarSesion()">Cerrar sesión</button>
@@ -707,6 +784,12 @@
     const nombre = document.getElementById('reg-name').value.trim();
     const email = document.getElementById('reg-email').value.trim().toLowerCase();
     const pass = document.getElementById('reg-pass').value;
+    const passConfirm = document.getElementById('reg-pass-confirm').value;
+
+    if (pass !== passConfirm) {
+      mostrarErrorAuth("Las contraseñas no coinciden. Verifica e inténtalo de nuevo.");
+      return;
+    }
 
     if (usuariosRegistrados.some(u => u.email === email)) {
       mostrarErrorAuth("Ese correo ya está registrado. Inicia sesión en la pestaña anterior.");
@@ -746,6 +829,7 @@
     document.getElementById('app-screen').style.display = 'none';
     document.getElementById('auth-screen').style.display = 'flex';
     document.getElementById('login-pass').value = '';
+    cambiarModoAuth('login');
   }
 
   function cargarInterfazUsuario() {
@@ -758,11 +842,11 @@
     document.getElementById('auth-screen').style.display = 'none';
     document.getElementById('app-screen').style.display = 'block';
 
-    // Extraer el nombre registrado y mostrarlo dinámicamente
     const primerNombre = sesionActual.nombre.split(' ')[0];
     document.getElementById('saludo-usuario').innerText = `Hola, ${primerNombre}`;
-    document.getElementById('info-cuenta-correo').innerText = `Sesión iniciada como ${sesionActual.email}`;
+    document.getElementById('info-cuenta-correo').innerText = `Sesión iniciada como ${sesionActual.nombre} (${sesionActual.email})`;
 
+    navegar('inicio');
     cargarDatosDelUsuario();
   }
 
@@ -786,7 +870,7 @@
     prevencion: {
       categoria: "Prevención",
       preguntaUsuario: "Cómo evitar enfermedades comunes como el dengue, la gripe y la neumonía.",
-      respuesta: "Para prevenir infecciones respiratorias estacionales (gripe, neumonía) y enfermedades transmitidas por vectores (dengue), las guías sanitarias indican medidas concretas de autocuidado en el hogar.",
+      respuesta: "Para prevenir infecciones respiratorias estacionales (gripe, neumonía) y enfermedades transmitidas por vectores (dengue), las guías sanitarias indican medidas concretas de autocuidado en el hogar:",
       pasos: [
         "<strong>Dengue:</strong> Lava, escobilla y tapa bien todos los recipientes donde almacenas agua; elimina objetos en desuso que acumulen agua de lluvia.",
         "<strong>Gripe y Neumonía:</strong> Ventila los ambientes cerrados, lávate las manos con agua y jabón por 20 segundos y mantén al día tu vacuna anual contra influenza y neumococo.",
