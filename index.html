@@ -8,11 +8,11 @@
     :root {
       --bg-page: #f8fafc;
       --bg-card: #ffffff;
-      --primary: #0284c7;
-      --primary-hover: #0369a1;
-      --primary-soft: #e0f2fe;
+      --primary: #026aa7;
+      --primary-hover: #035388;
+      --icon-circle: #e6f2f8;
       --text-main: #0f172a;
-      --text-muted: #64748b;
+      --text-muted: #475569;
       --border-light: #e2e8f0;
       --ok-bg: #ecfdf5;
       --ok-text: #059669;
@@ -58,7 +58,7 @@
 
     .header-actions { display: flex; align-items: center; gap: 10px; }
     .ods-pill {
-      background-color: var(--primary-soft); color: var(--primary);
+      background-color: var(--icon-circle); color: var(--primary);
       padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
     }
 
@@ -69,18 +69,18 @@
     }
     .btn-emergency:hover { background-color: #fee2e2; }
 
-    /* Contenedor Principal Responsivo (Web + Móvil) */
+    /* Contenedor Principal Responsivo */
     main {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 24px auto;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.2fr 1fr;
       gap: 24px;
       align-items: start;
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 900px) {
       main { grid-template-columns: 1fr; }
     }
 
@@ -102,22 +102,82 @@
       color: var(--text-muted); font-weight: 700; margin: 0;
     }
 
-    /* Módulo 1: Asistente RAG con Fuentes Verificadas */
     .rag-badge {
       font-size: 0.72rem; background: var(--ok-bg); color: var(--ok-text);
       padding: 3px 10px; border-radius: 999px; font-weight: 600;
     }
 
+    /* Tarjetas Temáticas Estilo Portal Institucional (como tu captura) */
+    .topic-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .topic-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .topic-card:hover {
+      border-color: #93c5fd;
+      background-color: #f8fbff;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(2, 106, 167, 0.06);
+    }
+
+    .topic-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 50%;
+      background-color: var(--icon-circle);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topic-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .topic-info h3 {
+      margin: 0 0 2px 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .topic-info p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Área de Chat RAG */
     .chat-box {
-      height: 330px; overflow-y: auto; padding: 14px;
+      height: 240px; overflow-y: auto; padding: 14px;
       background: #f8fafc; border: 1px solid var(--border-light);
       border-radius: 10px; display: flex; flex-direction: column; gap: 12px;
       margin-bottom: 12px;
     }
 
     .msg {
-      max-width: 88%; padding: 11px 14px; border-radius: 10px;
-      font-size: 0.88rem; line-height: 1.45;
+      max-width: 90%; padding: 11px 14px; border-radius: 10px;
+      font-size: 0.86rem; line-height: 1.45;
     }
 
     .msg.bot {
@@ -133,19 +193,8 @@
     .source-tag {
       display: block; margin-top: 8px; padding-top: 6px;
       border-top: 1px dashed var(--border-light);
-      font-size: 0.75rem; color: var(--primary); font-weight: 600;
+      font-size: 0.74rem; color: var(--primary); font-weight: 600;
     }
-
-    .faq-chips {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
-    }
-
-    .chip {
-      background: #f1f5f9; border: 1px solid var(--border-light);
-      color: var(--text-main); font-size: 0.76rem; padding: 5px 10px;
-      border-radius: 999px; cursor: pointer; transition: 0.2s;
-    }
-    .chip:hover { background: var(--primary-soft); color: var(--primary); border-color: #bae6fd; }
 
     .chat-input-row { display: flex; gap: 8px; }
     input[type="text"], input[type="datetime-local"], select {
@@ -169,13 +218,13 @@
     .form-full { grid-column: span 2; }
 
     .btn-notif {
-      width: 100%; background: var(--primary-soft); color: var(--primary);
-      border: 1px solid #bae6fd; padding: 9px; border-radius: 8px;
-      font-size: 0.82rem; font-weight: 600; cursor: pointer; margin-bottom: 14px;
+      width: 100%; background: var(--icon-circle); color: var(--primary);
+      border: 1px solid #bae6fd; padding: 10px; border-radius: 8px;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; margin-bottom: 14px;
     }
     .btn-notif.active { background: var(--ok-bg); color: var(--ok-text); border-color: #a7f3d0; }
 
-    .schedule-list { display: flex; flex-direction: column; gap: 10px; max-height: 290px; overflow-y: auto; }
+    .schedule-list { display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; }
 
     .schedule-item {
       border: 1px solid var(--border-light); border-radius: 10px;
@@ -222,7 +271,7 @@
     <div class="brand-icon">+</div>
     <div>
       <h1 class="brand-title">MedRAG Clinical</h1>
-      <p class="brand-subtitle">Gestión de Medicamentos, Vacunas e Información Médica Verificada (RAG)</p>
+      <p class="brand-subtitle">Gestión de Medicamentos, Vacunas e Información Confiable (RAG)</p>
     </div>
   </div>
   <div class="header-actions">
@@ -232,29 +281,58 @@
 </header>
 
 <main>
-  <!-- Columna Izquierda: Consulta RAG con Recuperación de Fuentes Confiables -->
+  <!-- Columna Izquierda: Categorías Institucionales + Consulta RAG -->
   <section class="card">
     <div class="section-header">
-      <h2 class="section-title">Asistente Clínico RAG (Fuentes Verificadas)</h2>
-      <span class="rag-badge">Base: OMS / MINSA</span>
+      <h2 class="section-title">Consulta de Información Confiable (RAG)</h2>
+      <span class="rag-badge">Fuentes: OMS / MINSA</span>
+    </div>
+
+    <!-- Tarjetas apiladas estilo portal clínico -->
+    <div class="topic-cards">
+      <button class="topic-card" onclick="preguntarRapido('¿Cómo prevenir enfermedades comunes y cuidar mi medicación en casa?')">
+        <div class="topic-icon">
+          <!-- Ícono Escudo Prevención -->
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 17.93c-3.45-1.02-6-4.7-6-8.84V6.3l6-2.25v15.88z"/></svg>
+        </div>
+        <div class="topic-info">
+          <h3>Prevención</h3>
+          <p>Cómo evitar enfermedades comunes como el dengue, la gripe, la neumonía y uso seguro de fármacos.</p>
+        </div>
+      </button>
+
+      <button class="topic-card" onclick="preguntarRapido('¿Cuándo me toca mi siguiente vacuna o refuerzo según el esquema?')">
+        <div class="topic-icon">
+          <!-- Ícono Gotero / Vacunación -->
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.66 5.41l.92.92-2.69 2.69-.92-.92 2.69-2.69M17.67 3c-.26 0-.51.1-.71.29l-3.12 3.12-1.93-1.91-1.41 1.41 1.42 1.42L3 16.25V21h4.75l8.92-8.92 1.42 1.42 1.41-1.41-1.92-1.92 3.12-3.12c.4-.4.4-1.03.01-1.42l-2.34-2.34c-.2-.19-.45-.29-.7-.29zM6.92 19L5 17.08l8.06-8.06 1.92 1.92L6.92 19z"/></svg>
+        </div>
+        <div class="topic-info">
+          <h3>Vacunación</h3>
+          <p>Qué vacunas corresponden según la edad, cuándo toca el siguiente refuerzo y para qué sirven.</p>
+        </div>
+      </button>
+
+      <button class="topic-card" onclick="preguntarRapido('¿Qué servicios de salud, líneas de orientación o emergencias tengo disponibles?')">
+        <div class="topic-icon">
+          <!-- Ícono Hospital / Servicios de salud -->
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>
+        </div>
+        <div class="topic-info">
+          <h3>Servicios de salud</h3>
+          <p>Seguro Integral de Salud (SIS), líneas de orientación médica (113) y atención de emergencias (106).</p>
+        </div>
+      </button>
     </div>
 
     <div class="chat-box" id="chat-box">
       <div class="msg bot">
-        Hola. Soy tu asistente basado en <strong>Recuperación Aumentada por Generación (RAG)</strong>. Respondo consultas sobre vacunas, medicamentos, refuerzos y signos de alarma usando únicamente guías clínicas oficiales.
-        <span class="source-tag">Fuente verificada: Norma Técnica de Salud - Esquema Nacional de Vacunación</span>
+        Selecciona una categoría superior o escribe tu pregunta. Recupero respuestas verificadas de guías oficiales sobre <strong>vacunas, refuerzos, medicamentos y líneas de salud</strong>.
+        <span class="source-tag">Fuente verificada: Norma Técnica de Salud - MINSA / OMS</span>
       </div>
     </div>
 
-    <div class="faq-chips">
-      <button class="chip" onclick="preguntarRapido('¿Cuándo me toca mi siguiente vacuna o refuerzo?')">¿Cuándo me toca mi siguiente vacuna?</button>
-      <button class="chip" onclick="preguntarRapido('¿Qué efectos secundarios son normales tras vacunarme?')">Efectos post-vacuna</button>
-      <button class="chip" onclick="preguntarRapido('¿Qué hacer si olvidé una dosis de mi medicamento?')">Olvidé una dosis</button>
-      <button class="chip" onclick="preguntarRapido('¿Cuándo acudir a emergencias por fiebre o reacción?')">Signos de emergencia</button>
-    </div>
-
     <div class="chat-input-row">
-      <input type="text" id="user-query" placeholder="Escribe tu consulta médica o sobre tus vacunas..." onkeypress="if(event.key==='Enter') procesarConsultaRAG()">
+      <input type="text" id="user-query" placeholder="Escribe tu consulta (ej. ¿Cuándo me toca refuerzo de tétanos?)" onkeypress="if(event.key==='Enter') procesarConsultaRAG()">
       <button class="btn-primary" onclick="procesarConsultaRAG()">Consultar</button>
     </div>
   </section>
@@ -277,7 +355,7 @@
         </select>
       </div>
       <div>
-        <input type="text" id="nombre-registro" placeholder="Ej. Refuerzo Tétanos / Paracetamol">
+        <input type="text" id="nombre-registro" placeholder="Ej. Refuerzo Influenza / Ibuprofeno">
       </div>
       <div>
         <input type="datetime-local" id="fecha-registro">
@@ -309,9 +387,9 @@
     <h3 style="margin-top:0; color:#dc2626;">Atención de Emergencias Médicas</h3>
     <p style="font-size:0.85rem; color:#475569;">Si presentas dificultad para respirar, hinchazón facial, dolor torácico o fiebre persistente mayor a 39°C, comunícate de inmediato:</p>
     <div class="emergency-line"><strong>SAMU (Ambulancia Pública)</strong><span>106</span></div>
+    <div class="emergency-line"><strong>Orientación en Salud MINSA</strong><span>113</span></div>
     <div class="emergency-line"><strong>Bomberos / Emergencias</strong><span>116</span></div>
     <div class="emergency-line"><strong>EsSalud (Línea Médica)</strong><span>107</span></div>
-    <div class="emergency-line"><strong>Central Policial</strong><span>105</span></div>
     <button class="btn-primary" style="width:100%; margin-top:10px; background:#0f172a;" onclick="cerrarEmergencia()">Cerrar</button>
   </div>
 </div>
@@ -322,33 +400,32 @@
   // ==========================================
   const corpusClinico = [
     {
-      keywords: ["siguiente", "vacuna", "refuerzo", "toca", "esquema", "calendario", "tetanos", "influenza", "covid", "hepatitis"],
-      respuesta: "El intervalo para tu siguiente vacuna depende del biológico aplicado: la vacuna contra la <strong>Influenza</strong> requiere un refuerzo anual (cada 12 meses); la vacuna <strong>Antitetánica (dT)</strong> requiere refuerzos cada 10 años tras completar las 3 dosis iniciales; y la <strong>Hepatitis B</strong> consta de 3 dosis (0, 1 y 6 meses). Puedes registrar tu última dosis en el panel derecho para calcular y agendar automáticamente tu próxima fecha.",
+      keywords: ["prevencion", "prevenir", "dengue", "gripe", "neumonia", "evitar", "enfermedades", "farmacos"],
+      respuesta: "Para prevenir infecciones respiratorias (gripe, neumonía) y enfermedades metaxénicas (dengue): mantén al día tu vacunación anual contra influenza y neumococo, lava tus manos con frecuencia, elimina recipientes con agua estancada en casa y evita la automedicación con antibióticos o corticoides.",
+      fuente: "MINSA - Dirección General de Intervenciones Estratégicas en Salud Pública (DGIESP)"
+    },
+    {
+      keywords: ["siguiente", "vacuna", "refuerzo", "toca", "esquema", "calendario", "tetanos", "influenza", "covid", "hepatitis", "edad"],
+      respuesta: "El Esquema Nacional de Vacunación establece intervalos específicos según edad y biológico: la vacuna contra la <strong>Influenza</strong> requiere refuerzo anual (cada 12 meses); la <strong>Antitetánica (dT)</strong> en adultos requiere refuerzo cada 10 años; y la <strong>Hepatitis B</strong> consta de 3 dosis (0, 1 y 6 meses). Registra tu última dosis a la derecha para agendar tu próximo refuerzo.",
       fuente: "MINSA - Norma Técnica de Salud N° 196-MINSA/DGIESP (Esquema Nacional de Vacunación)"
     },
     {
+      keywords: ["servicios", "sis", "seguro", "citas", "orientacion", "emergencia", "urgencia", "113", "106", "ambulancia"],
+      respuesta: "Puedes acceder a orientación médica gratuita las 24 horas llamando a la <strong>Línea 113 Salud (MINSA)</strong> (opción 3 para medicina) o consultar tu afiliación al <strong>Seguro Integral de Salud (SIS)</strong> en cualquier centro de salud público. Ante una urgencia o signo de alarma (dificultad respiratoria, fiebre >39°C o reacción alérgica severa), llama al <strong>106 (SAMU)</strong>.",
+      fuente: "Plataforma Digital Única del Estado Peruano - Servicios de Salud MINSA / SIS"
+    },
+    {
       keywords: ["efecto", "secundario", "dolor", "brazo", "fiebre", "leve", "reaccion", "post"],
-      respuesta: "Tras recibir una vacuna es habitual presentar dolor ligero, enrojecimiento o hinchazón en la zona de aplicación, febrícula (< 38 °C) o malestar general durante las primeras 24 a 48 horas. Se recomienda aplicar compresas frías limpias en el brazo y mantener buena hidratación. Evita automedicarte sin indicación médica.",
+      respuesta: "Tras recibir una vacuna es normal presentar dolor leve, enrojecimiento en el brazo o febrícula (< 38 °C) durante las primeras 24 a 48 horas. Aplica compresas frías limpias en la zona y mantente hidratado.",
       fuente: "Organización Mundial de la Salud (OMS) - Seguridad de las Vacunas"
     },
     {
       keywords: ["olvide", "dosis", "medicamento", "pastilla", "tarde", "atraso"],
-      respuesta: "Si olvidaste tomar una dosis de tu medicamento, tómala tan pronto como lo recuerdes. Sin embargo, si falta poco tiempo para tu siguiente toma programada, omite la dosis olvidada y continúa con tu horario habitual. <strong>Nunca dupliques la dosis</strong> para compensar la anterior.",
+      respuesta: "Si olvidaste una dosis de tu medicamento, tómala apenas lo recuerdes. Si falta poco para la siguiente toma, omite la olvidada y sigue tu horario normal. <strong>Nunca dupliques la dosis</strong>.",
       fuente: "FDA / OMS - Guía de Uso Seguro de Medicamentos en el Hogar"
-    },
-    {
-      keywords: ["emergencia", "urgencia", "alergia", "respirar", "alta", "grave", "ambulancia", "106"],
-      respuesta: "Acude de inmediato a un establecimiento de salud o llama al <strong>106 (SAMU)</strong> si observas signos de alarma: dificultad para respirar, inflamación de labios o párpados, urticaria generalizada, fiebre superior a 39 °C que no cede, o mareos intensos tras administrar un fármaco o vacuna.",
-      fuente: "Protocolo de Atención Prehospitalaria SAMU - Ministerio de Salud"
-    },
-    {
-      keywords: ["antibiotico", "receta", "automedicacion", "infeccion"],
-      respuesta: "Los antibióticos únicamente combaten infecciones bacterianas y no tienen efecto sobre virus (como resfriados o gripe). Deben consumirse exclusivamente bajo prescripción médica y completando todos los días indicados, incluso si los síntomas mejoran antes.",
-      fuente: "OMS - Estrategia Mundial contra la Resistencia Antimicrobiana"
     }
   ];
 
-  // Recuperación por similitud léxica (Simulación RAG determinista sobre corpus verificado)
   function recuperarConocimiento(query) {
     const q = query.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     let mejorDoc = null;
@@ -365,11 +442,8 @@
       }
     });
 
-    if (mejorDoc && maxCoincidencias > 0) {
-      return mejorDoc;
-    }
+    if (mejorDoc && maxCoincidencias > 0) return mejorDoc;
 
-    // Si consulta por sus vacunas registradas en el gestor
     if (q.includes("mis vacunas") || q.includes("mis medicamentos") || q.includes("registrado")) {
       if (recordatorios.length === 0) {
         return {
@@ -385,7 +459,7 @@
     }
 
     return {
-      respuesta: "Para garantizar información médica 100% confiable, mi base de conocimiento responde consultas sobre <strong>calendario de vacunas y refuerzos, manejo de dosis de medicamentos, efectos post-vacunación y signos de emergencia</strong>. Intenta reformular tu pregunta o selecciona una de las consultas frecuentes.",
+      respuesta: "Para garantizar información médica 100% confiable, mi base documental responde consultas sobre <strong>Prevención, Esquema de Vacunación, Servicios de Salud (SIS/113/SAMU) y Manejo de Medicamentos</strong>. Selecciona una tarjeta arriba o reformula tu consulta.",
       fuente: "Política de Control de Alucinaciones - Arquitectura RAG"
     };
   }
@@ -401,7 +475,7 @@
     setTimeout(() => {
       const resultado = recuperarConocimiento(texto);
       agregarMensajeChat(resultado.respuesta, 'bot', resultado.fuente);
-    }, 300);
+    }, 250);
   }
 
   function preguntarRapido(pregunta) {
@@ -509,7 +583,6 @@
            f.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
   }
 
-  // Verificar cada 15 segundos si llegó la hora de alguna dosis o vacuna
   setInterval(() => {
     const ahora = new Date();
     recordatorios.forEach(item => {
@@ -529,7 +602,6 @@
   function abrirEmergencia() { document.getElementById('modal-emergencia').style.display = 'flex'; }
   function cerrarEmergencia() { document.getElementById('modal-emergencia').style.display = 'none'; }
 
-  // Inicializar fecha por defecto en el formulario
   document.getElementById('fecha-registro').value = new Date(Date.now() + 60000).toISOString().slice(0, 16);
   guardarYRenderizar();
 </script>
