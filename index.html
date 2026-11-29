@@ -32,89 +32,12 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       margin: 0;
-      padding: 0;
+      padding: 0 0 84px 0;
       line-height: 1.5;
       font-size: calc(15px * var(--font-scale));
     }
 
-    /* ========================================= */
-    /* PANTALLA DE INICIO DE SESIÓN Y REGISTRO   */
-    /* ========================================= */
-    #auth-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(180deg, #e6f2f8 0%, #f4f6f9 100%);
-    }
-
-    .auth-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 30px 26px;
-      width: 100%;
-      max-width: 430px;
-      box-shadow: 0 10px 25px rgba(0, 91, 127, 0.08);
-    }
-
-    .auth-header {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .auth-logo {
-      width: 48px; height: 48px;
-      background-color: var(--primary); color: #fff;
-      border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 1.5rem; margin-bottom: 10px;
-    }
-
-    .auth-header h1 { margin: 0 0 4px 0; font-size: 1.35rem; color: var(--text-main); }
-    .auth-header p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 18px;
-    }
-
-    .auth-tab {
-      border: none; background: none; padding: 9px;
-      border-radius: 8px; font-weight: 600; font-size: 0.88rem;
-      color: var(--text-muted); cursor: pointer; transition: 0.2s;
-    }
-    .auth-tab.active {
-      background: #ffffff; color: var(--primary);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
-
-    .form-group { margin-bottom: 13px; }
-    .form-group label {
-      display: block; font-size: 0.82rem; font-weight: 600;
-      margin-bottom: 5px; color: var(--text-main);
-    }
-
-    .auth-error {
-      display: none;
-      background: var(--alert-bg); color: var(--alert-btn);
-      border: 1px solid var(--alert-border);
-      padding: 9px 12px; border-radius: 8px;
-      font-size: 0.82rem; margin-bottom: 14px;
-    }
-
-    /* ========================================= */
-    /* APLICACIÓN PRINCIPAL (OCULTA HASTA LOGIN) */
-    /* ========================================= */
-    #app-screen {
-      display: none;
-      padding-bottom: 84px;
-    }
-
+    /* Encabezado Superior */
     header {
       background-color: var(--primary);
       color: #ffffff;
@@ -137,23 +60,10 @@
     }
     .brand-title { font-size: 1.1rem; font-weight: 700; margin: 0; }
 
-    .header-right { display: flex; align-items: center; gap: 8px; }
     .ods-pill {
       background-color: rgba(255,255,255,0.16); color: #ffffff;
-      padding: 4px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
     }
-    .btn-header-logout {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.3);
-      color: #ffffff;
-      padding: 5px 11px;
-      border-radius: 8px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .btn-header-logout:hover { background: rgba(255,255,255,0.25); }
 
     main {
       max-width: 820px;
@@ -180,11 +90,19 @@
     .section-header {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 12px; border-bottom: 1px solid var(--border-light); padding-bottom: 8px;
+      flex-wrap: wrap; gap: 6px;
     }
 
     .section-title {
       font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.5px;
       color: var(--text-muted); font-weight: 700; margin: 0;
+    }
+
+    .header-badges { display: flex; align-items: center; gap: 6px; }
+
+    .topic-active-badge {
+      font-size: 0.72em; background: var(--icon-circle); color: var(--primary);
+      padding: 3px 10px; border-radius: 999px; font-weight: 700;
     }
 
     .rag-badge {
@@ -194,7 +112,7 @@
 
     /* Chat RAG */
     .chat-box {
-      height: 400px;
+      height: 430px;
       overflow-y: auto;
       padding: 14px;
       background: #f8fafc;
@@ -285,9 +203,30 @@
       font-size: 0.78em; color: var(--primary); font-weight: 600;
     }
 
+    /* Botón opcional dentro del chat para volver a elegir las 3 opciones */
+    .btn-switch-topic {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      border: 1px solid var(--border-light);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-switch-topic:hover {
+      background: var(--icon-circle);
+      border-color: #7dd3fc;
+    }
+
     .chat-input-row { display: flex; gap: 8px; }
 
-    input[type="text"], input[type="email"], input[type="password"], input[type="datetime-local"], select {
+    input[type="text"], input[type="datetime-local"], select {
       width: 100%; padding: 11px 13px; border: 1px solid var(--border-light);
       border-radius: 8px; font-size: 0.92em; font-family: inherit;
       background: #ffffff; color: var(--text-main);
@@ -395,8 +334,6 @@
     }
     .btn-outline:hover { background: #f1f5f9; border-color: #cbd5e1; }
     .btn-outline.full { width: 100%; margin-top: 8px; }
-    .btn-outline.danger { color: var(--alert-btn); border-color: #fecaca; }
-    .btn-outline.danger:hover { background: var(--alert-bg); }
 
     /* Apartado Ajustes */
     .settings-group-title { font-size: 1em; font-weight: 700; margin: 0 0 10px 0; }
@@ -464,392 +401,189 @@
 </head>
 <body>
 
-<!-- ========================================================= -->
-<!-- PANTALLA 0: REGISTRO E INICIO DE SESIÓN                   -->
-<!-- ========================================================= -->
-<div id="auth-screen">
-  <div class="auth-card">
-    <div class="auth-header">
-      <div class="auth-logo">+</div>
-      <h1>MedRAG Clinical</h1>
-      <p>Gestión de medicamentos, vacunas e información confiable</p>
-    </div>
-
-    <div class="auth-tabs">
-      <button id="tab-login" class="auth-tab active" onclick="cambiarModoAuth('login')">Iniciar sesión</button>
-      <button id="tab-register" class="auth-tab" onclick="cambiarModoAuth('register')">Registrarse</button>
-    </div>
-
-    <div id="auth-error" class="auth-error"></div>
-
-    <!-- Formulario Iniciar Sesión -->
-    <form id="form-login" onsubmit="iniciarSesion(event)">
-      <div class="form-group">
-        <label>Correo electrónico</label>
-        <input type="email" id="login-email" placeholder="ejemplo@correo.com" required>
-      </div>
-      <div class="form-group">
-        <label>Contraseña</label>
-        <input type="password" id="login-pass" placeholder="Ingresa tu contraseña" required>
-      </div>
-      <button type="submit" class="btn-primary" style="width:100%; margin-top:4px;">Entrar a mi cuenta</button>
-    </form>
-
-    <!-- Formulario Registrarse (con verificación de contraseña) -->
-    <form id="form-register" style="display:none;" onsubmit="registrarUsuario(event)">
-      <div class="form-group">
-        <label>Nombre completo</label>
-        <input type="text" id="reg-name" placeholder="Ingresa tu nombre" required>
-      </div>
-      <div class="form-group">
-        <label>Correo electrónico</label>
-        <input type="email" id="reg-email" placeholder="ejemplo@correo.com" required>
-      </div>
-      <div class="form-group">
-        <label>Contraseña</label>
-        <input type="password" id="reg-pass" placeholder="Mínimo 4 caracteres" minlength="4" required>
-      </div>
-      <div class="form-group">
-        <label>Verificar contraseña</label>
-        <input type="password" id="reg-pass-confirm" placeholder="Repite tu contraseña" minlength="4" required>
-      </div>
-      <button type="submit" class="btn-primary" style="width:100%; margin-top:4px;">Crear cuenta y entrar</button>
-    </form>
+<header>
+  <div class="brand">
+    <div class="brand-icon">+</div>
+    <h1 class="brand-title">MedRAG Clinical</h1>
   </div>
-</div>
+  <span class="ods-pill">ODS 3 · Salud Confiable</span>
+</header>
 
-<!-- ========================================================= -->
-<!-- APLICACIÓN PRINCIPAL                                      -->
-<!-- ========================================================= -->
-<div id="app-screen">
-  <header>
-    <div class="brand">
-      <div class="brand-icon">+</div>
-      <h1 class="brand-title">MedRAG Clinical</h1>
+<main>
+  <!-- 1. INICIO: CHAT CONVERSACIONAL RAG -->
+  <section id="view-inicio" class="view-section active">
+    <div class="welcome-box">
+      <h2>Consulta Clínica y Preventiva</h2>
+      <p>Elige un tema de consulta o escribe tu pregunta directamente. Respondo con respaldo documental del MINSA y la OMS.</p>
     </div>
-    <div class="header-right">
-      <span class="ods-pill">ODS 3</span>
-      <button class="btn-header-logout" onclick="cerrarSesion()">Cerrar sesión</button>
-    </div>
-  </header>
 
-  <main>
-    <!-- 1. INICIO: CHAT RAG + TARJETAS DENTRO + EMERGENCIAS -->
-    <section id="view-inicio" class="view-section active">
-      <div class="welcome-box">
-        <h2 id="saludo-usuario">Hola</h2>
-        <p>Pregunta sobre prevención, vacunas o servicios de salud. Te respondo con información oficial y sus fuentes.</p>
-      </div>
-
-      <div class="card">
-        <div class="section-header">
-          <h3 class="section-title">Asistente Clínico RAG</h3>
+    <div class="card">
+      <div class="section-header">
+        <h3 class="section-title">Chat Clínico RAG</h3>
+        <div class="header-badges">
+          <span class="topic-active-badge" id="indicador-tema">Tema: General</span>
           <span class="rag-badge">Fuentes: OMS / MINSA</span>
         </div>
+      </div>
 
-        <div class="chat-box" id="chat-box">
-          <div class="msg bot">
-            Selecciona un tema o escribe tu pregunta para indicarte qué hacer según documentos oficiales:
+      <div class="chat-box" id="chat-box"></div>
 
-            <div class="in-chat-topics">
-              <button class="topic-card" onclick="seleccionarTema('prevencion', 'Prevención')">
-                <div class="topic-left">
-                  <div class="topic-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 17.93c-3.45-1.02-6-4.7-6-8.84V6.3l6-2.25v15.88z"/></svg>
-                  </div>
-                  <div class="topic-info">
-                    <h3>Prevención</h3>
-                    <p>Cómo evitar enfermedades comunes como el dengue, la gripe y la neumonía.</p>
-                  </div>
-                </div>
-                <span class="chevron">›</span>
-              </button>
+      <div class="chat-input-row">
+        <input type="text" id="user-query" placeholder="Escribe tu pregunta sobre el tema o inicia una consulta..." onkeypress="if(event.key==='Enter') procesarConsultaRAG()">
+        <button class="btn-primary" onclick="procesarConsultaRAG()">Enviar</button>
+      </div>
+    </div>
 
-              <button class="topic-card" onclick="seleccionarTema('vacunacion', 'Vacunación')">
-                <div class="topic-left">
-                  <div class="topic-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.66 5.41l.92.92-2.69 2.69-.92-.92 2.69-2.69M17.67 3c-.26 0-.51.1-.71.29l-3.12 3.12-1.93-1.91-1.41 1.41 1.42 1.42L3 16.25V21h4.75l8.92-8.92 1.42 1.42 1.41-1.41-1.92-1.92 3.12-3.12c.4-.4.4-1.03.01-1.42l-2.34-2.34c-.2-.19-.45-.29-.7-.29zM6.92 19L5 17.08l8.06-8.06 1.92 1.92L6.92 19z"/></svg>
-                  </div>
-                  <div class="topic-info">
-                    <h3>Vacunación</h3>
-                    <p>Qué vacunas corresponden según la edad y para qué sirven.</p>
-                  </div>
-                </div>
-                <span class="chevron">›</span>
-              </button>
+    <!-- Bloque con Múltiples Números de Emergencia -->
+    <div class="emergency-card">
+      <h4>¿Es una emergencia?</h4>
+      <p>No esperes una respuesta de la app. Comunícate directamente con las líneas gratuitas de atención:</p>
+      <div class="emergency-grid">
+        <a href="tel:106" class="btn-emerg-call main-call">
+          <span>📞 Llamar al 106 · SAMU (Ambulancia)</span>
+        </a>
+        <a href="tel:113" class="btn-emerg-call">
+          <span><strong>Línea Salud MINSA</strong> (24h)</span>
+          <span class="emerg-num">113</span>
+        </a>
+        <a href="tel:116" class="btn-emerg-call">
+          <span><strong>Bomberos Voluntarios</strong></span>
+          <span class="emerg-num">116</span>
+        </a>
+        <a href="tel:107" class="btn-emerg-call">
+          <span><strong>EsSalud en Línea</strong></span>
+          <span class="emerg-num">107</span>
+        </a>
+        <a href="tel:105" class="btn-emerg-call">
+          <span><strong>Policía Nacional</strong></span>
+          <span class="emerg-num">105</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-              <button class="topic-card" onclick="seleccionarTema('servicios', 'Servicios de salud')">
-                <div class="topic-left">
-                  <div class="topic-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>
-                  </div>
-                  <div class="topic-info">
-                    <h3>Servicios de salud</h3>
-                    <p>Seguro Integral de Salud (SIS), citas y líneas de orientación.</p>
-                  </div>
-                </div>
-                <span class="chevron">›</span>
-              </button>
-            </div>
-          </div>
+  <!-- 2. PROGRAMAR MEDICAMENTOS Y VACUNAS -->
+  <section id="view-recordatorios" class="view-section">
+    <div class="welcome-box">
+      <h2>Gestor y Recordatorios</h2>
+      <p>Programa tus medicamentos o refuerzos de vacunas con alertas nativas en tu dispositivo.</p>
+    </div>
+
+    <div class="card">
+      <button id="btn-notif" class="btn-notif" onclick="activarNotificaciones()">
+        Activar Notificaciones Nativas del Sistema
+      </button>
+
+      <div class="form-grid">
+        <div>
+          <select id="tipo-registro">
+            <option value="Vacuna">Vacuna / Refuerzo</option>
+            <option value="Medicamento">Medicamento</option>
+          </select>
         </div>
-
-        <div class="chat-input-row">
-          <input type="text" id="user-query" placeholder="Ejemplo: ¿Cuándo me toca la vacuna contra el VPH?" onkeypress="if(event.key==='Enter') procesarConsultaRAG()">
-          <button class="btn-primary" onclick="procesarConsultaRAG()">Buscar</button>
+        <div>
+          <input type="text" id="nombre-registro" placeholder="Ej. Refuerzo Tétanos / Paracetamol">
+        </div>
+        <div>
+          <input type="datetime-local" id="fecha-registro">
+        </div>
+        <div>
+          <select id="intervalo-registro">
+            <option value="0">Dosis única / Fecha exacta</option>
+            <option value="8">Repetir cada 8 horas</option>
+            <option value="12">Repetir cada 12 horas</option>
+            <option value="24">Repetir cada 24 horas</option>
+            <option value="4320">Refuerzo en 6 meses</option>
+            <option value="8760">Refuerzo anual (12 meses)</option>
+          </select>
+        </div>
+        <div class="form-full">
+          <button class="btn-primary" style="width:100%;" onclick="agregarRecordatorio()">
+            + Programar Recordatorio
+          </button>
         </div>
       </div>
 
-      <!-- Bloque con Múltiples Números de Emergencia -->
-      <div class="emergency-card">
-        <h4>¿Es una emergencia?</h4>
-        <p>No esperes una respuesta de la app. Comunícate directamente con las líneas gratuitas de atención:</p>
-        <div class="emergency-grid">
-          <a href="tel:106" class="btn-emerg-call main-call">
-            <span>📞 Llamar al 106 · SAMU (Ambulancia)</span>
-          </a>
-          <a href="tel:113" class="btn-emerg-call">
-            <span><strong>Línea Salud MINSA</strong> (24h)</span>
-            <span class="emerg-num">113</span>
-          </a>
-          <a href="tel:116" class="btn-emerg-call">
-            <span><strong>Bomberos Voluntarios</strong></span>
-            <span class="emerg-num">116</span>
-          </a>
-          <a href="tel:107" class="btn-emerg-call">
-            <span><strong>EsSalud en Línea</strong></span>
-            <span class="emerg-num">107</span>
-          </a>
-          <a href="tel:105" class="btn-emerg-call">
-            <span><strong>Policía Nacional</strong></span>
-            <span class="emerg-num">105</span>
-          </a>
-        </div>
+      <div class="section-header" style="margin-top:18px;">
+        <h3 class="section-title">Cronograma Activo</h3>
       </div>
-    </section>
+      <div class="list-stack" id="lista-recordatorios"></div>
+    </div>
+  </section>
 
-    <!-- 2. PROGRAMAR MEDICAMENTOS Y VACUNAS -->
-    <section id="view-recordatorios" class="view-section">
-      <div class="welcome-box">
-        <h2>Gestor y Recordatorios</h2>
-        <p>Programa tus medicamentos o refuerzos de vacunas con alertas nativas en tu dispositivo.</p>
-      </div>
+  <!-- 3. HISTORIAL DE CONSULTAS -->
+  <section id="view-historial" class="view-section">
+    <div class="welcome-box">
+      <h2>Historial de Consultas</h2>
+      <p>Registro cronológico de tus preguntas verificadas y las fuentes consultadas.</p>
+    </div>
 
-      <div class="card">
-        <button id="btn-notif" class="btn-notif" onclick="activarNotificaciones()">
-          Activar Notificaciones Nativas del Sistema
-        </button>
+    <div class="list-stack" id="lista-historial"></div>
+  </section>
 
-        <div class="form-grid">
-          <div>
-            <select id="tipo-registro">
-              <option value="Vacuna">Vacuna / Refuerzo</option>
-              <option value="Medicamento">Medicamento</option>
-            </select>
-          </div>
-          <div>
-            <input type="text" id="nombre-registro" placeholder="Ej. Refuerzo Tétanos / Paracetamol">
-          </div>
-          <div>
-            <input type="datetime-local" id="fecha-registro">
-          </div>
-          <div>
-            <select id="intervalo-registro">
-              <option value="0">Dosis única / Fecha exacta</option>
-              <option value="8">Repetir cada 8 horas</option>
-              <option value="12">Repetir cada 12 horas</option>
-              <option value="24">Repetir cada 24 horas</option>
-              <option value="4320">Refuerzo en 6 meses</option>
-              <option value="8760">Refuerzo anual (12 meses)</option>
-            </select>
-          </div>
-          <div class="form-full">
-            <button class="btn-primary" style="width:100%;" onclick="agregarRecordatorio()">
-              + Programar Recordatorio
-            </button>
-          </div>
-        </div>
+  <!-- 4. AJUSTES -->
+  <section id="view-ajustes" class="view-section">
+    <div class="card">
+      <h3 class="settings-group-title">Tamaño del texto</h3>
 
-        <div class="section-header" style="margin-top:18px;">
-          <h3 class="section-title">Cronograma Activo</h3>
-        </div>
-        <div class="list-stack" id="lista-recordatorios"></div>
-      </div>
-    </section>
+      <label class="radio-option selected" id="opt-1" onclick="cambiarTamanoTexto(1, 'opt-1')">
+        <input type="radio" name="font-size" checked> Normal
+      </label>
+      <label class="radio-option" id="opt-1.15" onclick="cambiarTamanoTexto(1.15, 'opt-1.15')">
+        <input type="radio" name="font-size"> Grande
+      </label>
+      <label class="radio-option" id="opt-1.3" onclick="cambiarTamanoTexto(1.3, 'opt-1.3')">
+        <input type="radio" name="font-size"> Muy grande
+      </label>
+      <label class="radio-option" id="opt-1.45" onclick="cambiarTamanoTexto(1.45, 'opt-1.45')">
+        <input type="radio" name="font-size"> Máximo
+      </label>
 
-    <!-- 3. HISTORIAL DE CONSULTAS -->
-    <section id="view-historial" class="view-section">
-      <div class="welcome-box">
-        <h2>Historial de Consultas</h2>
-        <p>Registro cronológico de tus preguntas verificadas y las fuentes consultadas.</p>
+      <div class="text-preview-box">
+        Así se verá el texto de las respuestas.
       </div>
 
-      <div class="list-stack" id="lista-historial"></div>
-    </section>
-
-    <!-- 4. AJUSTES -->
-    <section id="view-ajustes" class="view-section">
-      <div class="card">
-        <h3 class="settings-group-title">Tamaño del texto</h3>
-
-        <label class="radio-option selected" id="opt-1" onclick="cambiarTamanoTexto(1, 'opt-1')">
-          <input type="radio" name="font-size" checked> Normal
-        </label>
-        <label class="radio-option" id="opt-1.15" onclick="cambiarTamanoTexto(1.15, 'opt-1.15')">
-          <input type="radio" name="font-size"> Grande
-        </label>
-        <label class="radio-option" id="opt-1.3" onclick="cambiarTamanoTexto(1.3, 'opt-1.3')">
-          <input type="radio" name="font-size"> Muy grande
-        </label>
-        <label class="radio-option" id="opt-1.45" onclick="cambiarTamanoTexto(1.45, 'opt-1.45')">
-          <input type="radio" name="font-size"> Máximo
-        </label>
-
-        <div class="text-preview-box">
-          Así se verá el texto de las respuestas.
-        </div>
-
-        <h3 class="settings-group-title">Aviso legal</h3>
-        <div class="legal-banner">
-          ⓘ Información educativa. No reemplaza la consulta con un profesional de salud.
-        </div>
-        <p class="legal-desc">
-          MedRAG Clinical explica información de documentos oficiales del Ministerio de Salud del Perú (MINSA), el Seguro Integral de Salud (SIS) y la Organización Mundial de la Salud (OMS). No da diagnósticos, dosis de medicamentos, recetas ni tratamientos. Ante una emergencia, llama al 106 (SAMU). Para orientación gratuita, llama a la Línea 113.
-        </p>
-
-        <h3 class="settings-group-title">Cuenta</h3>
-        <p class="legal-desc" id="info-cuenta-correo" style="margin-bottom:10px;">
-          Sesión iniciada
-        </p>
-        <button class="btn-outline full" onclick="borrarHistorial()">Borrar historial guardado en el dispositivo</button>
-        <button class="btn-outline full danger" onclick="cerrarSesion()">Cerrar sesión</button>
+      <h3 class="settings-group-title">Aviso legal</h3>
+      <div class="legal-banner">
+        ⓘ Información educativa. No reemplaza la consulta con un profesional de salud.
       </div>
-    </section>
-  </main>
+      <p class="legal-desc">
+        MedRAG Clinical explica información de documentos oficiales del Ministerio de Salud del Perú (MINSA), el Seguro Integral de Salud (SIS) y la Organización Mundial de la Salud (OMS). No da diagnósticos, dosis de medicamentos, recetas ni tratamientos. Ante una emergencia, llama al 106 (SAMU). Para orientación gratuita, llama a la Línea 113.
+      </p>
 
-  <!-- Barra de Navegación Inferior -->
-  <nav class="bottom-nav">
-    <button id="nav-inicio" class="nav-item active" onclick="navegar('inicio')">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-      <span>Inicio</span>
-    </button>
+      <h3 class="settings-group-title">Privacidad y almacenamiento local</h3>
+      <p class="legal-desc" style="margin-bottom:10px;">
+        Acceso libre sin necesidad de cuenta. Tus consultas y recordatorios se almacenan de forma privada únicamente en este navegador.
+      </p>
+      <button class="btn-outline full" onclick="borrarHistorial()">Borrar historial guardado en el dispositivo</button>
+    </div>
+  </section>
+</main>
 
-    <button id="nav-recordatorios" class="nav-item" onclick="navegar('recordatorios')">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
-      <span>Recordatorios</span>
-    </button>
+<!-- Barra de Navegación Inferior -->
+<nav class="bottom-nav">
+  <button id="nav-inicio" class="nav-item active" onclick="navegar('inicio')">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <span>Inicio</span>
+  </button>
 
-    <button id="nav-historial" class="nav-item" onclick="navegar('historial')">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
-      <span>Historial</span>
-    </button>
+  <button id="nav-recordatorios" class="nav-item" onclick="navegar('recordatorios')">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+    <span>Recordatorios</span>
+  </button>
 
-    <button id="nav-ajustes" class="nav-item" onclick="navegar('ajustes')">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-      <span>Ajustes</span>
-    </button>
-  </nav>
-</div>
+  <button id="nav-historial" class="nav-item" onclick="navegar('historial')">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+    <span>Historial</span>
+  </button>
+
+  <button id="nav-ajustes" class="nav-item" onclick="navegar('ajustes')">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+    <span>Ajustes</span>
+  </button>
+</nav>
 
 <script>
-  // ==========================================
-  // 0. GESTIÓN DE AUTENTICACIÓN (REGISTRO / LOGIN)
-  // ==========================================
-  let usuariosRegistrados = JSON.parse(localStorage.getItem('medrag_users')) || [];
-  let sesionActual = JSON.parse(localStorage.getItem('medrag_session')) || null;
-
-  function cambiarModoAuth(modo) {
-    document.getElementById('auth-error').style.display = 'none';
-    if (modo === 'login') {
-      document.getElementById('tab-login').classList.add('active');
-      document.getElementById('tab-register').classList.remove('active');
-      document.getElementById('form-login').style.display = 'block';
-      document.getElementById('form-register').style.display = 'none';
-    } else {
-      document.getElementById('tab-register').classList.add('active');
-      document.getElementById('tab-login').classList.remove('active');
-      document.getElementById('form-register').style.display = 'block';
-      document.getElementById('form-login').style.display = 'none';
-    }
-  }
-
-  function mostrarErrorAuth(mensaje) {
-    const err = document.getElementById('auth-error');
-    err.innerText = mensaje;
-    err.style.display = 'block';
-  }
-
-  function registrarUsuario(e) {
-    e.preventDefault();
-    const nombre = document.getElementById('reg-name').value.trim();
-    const email = document.getElementById('reg-email').value.trim().toLowerCase();
-    const pass = document.getElementById('reg-pass').value;
-    const passConfirm = document.getElementById('reg-pass-confirm').value;
-
-    if (pass !== passConfirm) {
-      mostrarErrorAuth("Las contraseñas no coinciden. Verifica e inténtalo de nuevo.");
-      return;
-    }
-
-    if (usuariosRegistrados.some(u => u.email === email)) {
-      mostrarErrorAuth("Ese correo ya está registrado. Inicia sesión en la pestaña anterior.");
-      return;
-    }
-
-    const nuevoUsuario = { nombre, email, pass };
-    usuariosRegistrados.push(nuevoUsuario);
-    localStorage.setItem('medrag_users', JSON.stringify(usuariosRegistrados));
-
-    establecerSesion(nuevoUsuario);
-  }
-
-  function iniciarSesion(e) {
-    e.preventDefault();
-    const email = document.getElementById('login-email').value.trim().toLowerCase();
-    const pass = document.getElementById('login-pass').value;
-
-    const usuario = usuariosRegistrados.find(u => u.email === email && u.pass === pass);
-    if (!usuario) {
-      mostrarErrorAuth("Correo o contraseña incorrectos. Si aún no tienes cuenta, regístrate.");
-      return;
-    }
-
-    establecerSesion(usuario);
-  }
-
-  function establecerSesion(usuario) {
-    sesionActual = { nombre: usuario.nombre, email: usuario.email };
-    localStorage.setItem('medrag_session', JSON.stringify(sesionActual));
-    cargarInterfazUsuario();
-  }
-
-  function cerrarSesion() {
-    sesionActual = null;
-    localStorage.removeItem('medrag_session');
-    document.getElementById('app-screen').style.display = 'none';
-    document.getElementById('auth-screen').style.display = 'flex';
-    document.getElementById('login-pass').value = '';
-    cambiarModoAuth('login');
-  }
-
-  function cargarInterfazUsuario() {
-    if (!sesionActual) {
-      document.getElementById('auth-screen').style.display = 'flex';
-      document.getElementById('app-screen').style.display = 'none';
-      return;
-    }
-
-    document.getElementById('auth-screen').style.display = 'none';
-    document.getElementById('app-screen').style.display = 'block';
-
-    const primerNombre = sesionActual.nombre.split(' ')[0];
-    document.getElementById('saludo-usuario').innerText = `Hola, ${primerNombre}`;
-    document.getElementById('info-cuenta-correo').innerText = `Sesión iniciada como ${sesionActual.nombre} (${sesionActual.email})`;
-
-    navegar('inicio');
-    cargarDatosDelUsuario();
-  }
-
   // ==========================================
   // NAVEGACIÓN ENTRE LAS 4 VISTAS
   // ==========================================
@@ -864,13 +598,83 @@
   }
 
   // ==========================================
-  // 1. CORPUS DOCUMENTAL VERIFICADO (BASE RAG)
+  // 1. BASE DOCUMENTAL RAG CON MEMORIA DE TEMA
   // ==========================================
-  const corpusTemas = {
-    prevencion: {
+  let temaActivo = null; // 'prevencion' | 'vacunacion' | 'servicios' | null
+
+  function actualizarIndicadorTema(clave) {
+    temaActivo = clave;
+    const nombres = {
+      prevencion: "Tema: Prevención",
+      vacunacion: "Tema: Vacunación",
+      servicios: "Tema: Servicios de salud"
+    };
+    document.getElementById('indicador-tema').innerText = clave ? nombres[clave] : "Tema: General";
+  }
+
+  const documentosRAG = [
+    // --- TEMA: VACUNACIÓN ---
+    {
+      id: "vph_hombres",
+      tema: "vacunacion",
+      categoria: "Vacunación",
+      keywords: ["hombre", "hombres", "varon", "varones", "nino", "ninos", "vph", "papiloma", "cuello uterino", "ets", "transmision sexual", "verrugas"],
+      respuesta: "<strong>Sí, los hombres también pueden y deben recibir la vacuna contra el Virus del Papiloma Humano (VPH).</strong> Aunque se asocia al cáncer de cuello uterino en mujeres, en varones previene verrugas genitales, cáncer de pene, ano y orofaringe, y corta la cadena de transmisión sexual del virus.",
+      pasos: [
+        "<strong>Cobertura gratuita en Perú (MINSA):</strong> Se aplica <strong>1 dosis única</strong> gratuita a niños y adolescentes varones (y mujeres) de <strong>9 a 18 años</strong> que no hayan recibido dosis previas.",
+        "<strong>Mayores de 18 años:</strong> Pueden vacunarse en establecimientos privados previa evaluación médica.",
+        "<strong>Nota preventiva:</strong> Protege frente a los tipos de VPH de mayor riesgo, pero no reemplaza el uso de preservativo ante otras ITS."
+      ],
+      fuente: "MINSA - RM N° 218-2024/MINSA (Modificatoria NTS N° 196-MINSA/DGIESP - Vacunación VPH)"
+    },
+    {
+      id: "vacunacion_esquema",
+      tema: "vacunacion",
+      categoria: "Vacunación",
+      keywords: ["vacuna", "vacunas", "vacunacion", "refuerzo", "toca", "esquema", "calendario", "tetanos", "influenza", "edad", "edades", "siguiente"],
+      respuesta: "El Esquema Nacional de Vacunación del Perú consta de 23 vacunas gratuitas que protegen en todas las etapas de la vida:",
+      pasos: [
+        "<strong>Recién nacidos y niños:</strong> Inicia al nacer con BCG y Hepatitis B, continuando a los 2, 4 y 6 meses (Hexavalente, Polio, Rotavirus, Neumococo).",
+        "<strong>Niños y adolescentes (9 a 18 años):</strong> Dosis única contra el <strong>VPH</strong> (niñas y niños) y refuerzo dT.",
+        "<strong>Adultos:</strong> Vacuna contra la <strong>Influenza</strong> (refuerzo anual), <strong>Antitetánica (dT)</strong> (refuerzo cada 10 años) y <strong>Hepatitis B</strong> (3 dosis).",
+        "<strong>Adulto mayor (60+ años):</strong> Vacuna anual contra Influenza y dosis única contra Neumococo."
+      ],
+      fuente: "MINSA - Norma Técnica de Salud N° 196-MINSA/DGIESP (Esquema Nacional de Inmunizaciones)"
+    },
+    {
+      id: "efectos_vacuna",
+      tema: "vacunacion",
+      categoria: "Vacunación",
+      keywords: ["efecto", "efectos", "secundario", "dolor", "brazo", "fiebre", "hinchazon", "reaccion", "post"],
+      respuesta: "Tras recibir una vacuna, es normal que el sistema inmunológico genere una respuesta leve durante las primeras 24 a 48 horas:",
+      pasos: [
+        "<strong>Síntomas esperados:</strong> Dolor o enrojecimiento en el brazo donde se aplicó, febrícula (< 38 °C) o cansancio ligero.",
+        "<strong>Qué hacer en casa:</strong> Aplica un paño limpio y frío sobre la zona y mantente hidratado.",
+        "<strong>Cuándo acudir al médico:</strong> Si la fiebre supera los 39 °C o aparece dificultad para respirar, acude de inmediato a un establecimiento de salud."
+      ],
+      fuente: "Organización Mundial de la Salud (OMS) - Seguridad de las Vacunas"
+    },
+    {
+      id: "hepatitis_vacuna",
+      tema: "vacunacion",
+      categoria: "Vacunación / Prevención",
+      keywords: ["higado", "hepatica", "hepatitis", "cirrosis"],
+      respuesta: "Frente a enfermedades virales que afectan al hígado (Hepatitis A y Hepatitis B), el MINSA dispone de vacunación preventiva gratuita. Ten en cuenta que esta plataforma no prescribe dietas ni listas de alimentos terapéuticos.",
+      pasos: [
+        "<strong>Vacuna contra Hepatitis B:</strong> Previene infecciones crónicas del hígado y cirrosis. En adultos no vacunados (15 a 59 años) consta de <strong>3 dosis gratuitas</strong> (0, 1 y 6 meses).",
+        "<strong>Vacuna contra Hepatitis A:</strong> Dosis única a los 15 meses de edad para evitar infección hepática por agua o alimentos contaminados.",
+        "<strong>Recomendación médica:</strong> Evita la automedicación y consulta a un médico o nutricionista para pautas alimentarias."
+      ],
+      fuente: "MINSA - Norma Técnica de Prevención y Control de Hepatitis Viral B"
+    },
+
+    // --- TEMA: PREVENCIÓN ---
+    {
+      id: "prevencion_general",
+      tema: "prevencion",
       categoria: "Prevención",
-      preguntaUsuario: "Cómo evitar enfermedades comunes como el dengue, la gripe y la neumonía.",
-      respuesta: "Para prevenir infecciones respiratorias estacionales (gripe, neumonía) y enfermedades transmitidas por vectores (dengue), las guías sanitarias indican medidas concretas de autocuidado en el hogar:",
+      keywords: ["prevencion", "prevenir", "dengue", "gripe", "neumonia", "evitar", "zancudo", "mosquitos", "enfermedades"],
+      respuesta: "Para prevenir infecciones respiratorias estacionales (gripe, neumonía) y enfermedades transmitidas por vectores (dengue), las guías del MINSA establecen medidas concretas en el hogar:",
       pasos: [
         "<strong>Dengue:</strong> Lava, escobilla y tapa bien todos los recipientes donde almacenas agua; elimina objetos en desuso que acumulen agua de lluvia.",
         "<strong>Gripe y Neumonía:</strong> Ventila los ambientes cerrados, lávate las manos con agua y jabón por 20 segundos y mantén al día tu vacuna anual contra influenza y neumococo.",
@@ -878,46 +682,164 @@
       ],
       fuente: "MINSA - Dirección General de Intervenciones Estratégicas en Salud Pública (DGIESP)"
     },
-    vacunacion: {
-      categoria: "Vacunación",
-      preguntaUsuario: "Qué vacunas corresponden según la edad y cuándo me toca el siguiente refuerzo.",
-      respuesta: "El Esquema Nacional de Vacunación protege desde el nacimiento hasta la etapa adulta. Estas son las pautas principales según grupo etario:",
+    {
+      id: "medicamentos_dosis",
+      tema: "prevencion",
+      categoria: "Prevención / Medicamentos",
+      keywords: ["medicamento", "medicamentos", "pastilla", "olvide", "dosis", "tarde", "antibiotico", "receta", "automedicacion"],
+      respuesta: "Para el uso seguro de medicamentos en el hogar y manejo correcto de horarios:",
       pasos: [
-        "<strong>Recién nacidos y niños:</strong> Se inicia al nacer con BCG y Hepatitis B, continuando a los 2, 4 y 6 meses (Pentavalente, Polio, Rotavirus, Neumococo).",
-        "<strong>Adolescentes (9 a 18 años):</strong> Vacuna contra el Virus del Papiloma Humano (VPH) y refuerzo dT.",
-        "<strong>Adultos:</strong> Vacuna contra la <strong>Influenza</strong> (refuerzo anual), <strong>Antitetánica (dT)</strong> (refuerzo cada 10 años) y <strong>Hepatitis B</strong> (3 dosis).",
-        "<strong>Siguiente paso:</strong> Registra tu última dosis en la pestaña <em>Recordatorios</em> para recibir una notificación nativa cuando toque tu refuerzo."
+        "<strong>Si olvidaste una dosis:</strong> Tómala tan pronto como lo recuerdes. Si falta poco para tu siguiente toma programada, omite la olvidada y continúa con tu horario habitual.",
+        "<strong>Regla de seguridad:</strong> <strong>Nunca dupliques la dosis</strong> para compensar una toma olvidada.",
+        "<strong>Antibióticos:</strong> Solo actúan contra bacterias, nunca contra virus (resfriados), y deben completarse exactamente los días recetados por el médico."
       ],
-      fuente: "MINSA - Norma Técnica de Salud N° 196-MINSA/DGIESP (Esquema Nacional de Vacunación)"
+      fuente: "FDA / OMS - Guía de Uso Seguro de Medicamentos en el Hogar"
     },
-    servicios: {
+
+    // --- TEMA: SERVICIOS DE SALUD ---
+    {
+      id: "servicios_salud",
+      tema: "servicios",
       categoria: "Servicios de salud",
-      preguntaUsuario: "Seguro Integral de Salud (SIS), citas y líneas de orientación.",
-      respuesta: "Puedes recibir orientación médica gratuita o verificar tu cobertura pública a través de los canales oficiales del Ministerio de Salud:",
+      keywords: ["servicios", "sis", "seguro", "citas", "orientacion", "emergencia", "urgencia", "113", "106", "carnet", "certificado", "donde"],
+      respuesta: "Puedes recibir orientación médica gratuita, revisar tu carné oficial de vacunas o verificar tu cobertura pública a través de los canales oficiales del Estado:",
       pasos: [
         "<strong>Orientación Médica 24/7:</strong> Llama gratis al <strong>113</strong> (opción 3 para medicina o enfermería) desde cualquier teléfono.",
-        "<strong>Afiliación y Cobertura SIS:</strong> Acude con tu DNI al centro de salud más cercano a tu domicilio para verificar tu adscripción o solicitar cita.",
+        "<strong>Carné de Vacunación Digital:</strong> Consulta qué vacunas te han aplicado en <em>carnetvacunacion.minsa.gob.pe</em> ingresando tu DNI.",
+        "<strong>Afiliación SIS y Citas:</strong> Acude con tu DNI al centro de salud más cercano a tu domicilio.",
         "<strong>Emergencias Médicas:</strong> Ante dificultad para respirar, reacción alérgica severa o fiebre >39°C, llama al <strong>106 (SAMU)</strong>."
       ],
       fuente: "Plataforma Digital Única del Estado Peruano - Servicios de Salud MINSA / SIS"
     }
-  };
+  ];
 
-  function seleccionarTema(clave, etiquetaCategoria) {
-    const info = corpusTemas[clave];
-    agregarMensajeChat(info.preguntaUsuario, 'user');
-    registrarEnHistorial(info.preguntaUsuario, etiquetaCategoria);
+  // Bloque reutilizable con las 3 tarjetas de selección de tema
+  function obtenerTarjetasOpcionesHTML() {
+    return `
+      <div class="in-chat-topics">
+        <button class="topic-card" onclick="seleccionarTema('prevencion')">
+          <div class="topic-left">
+            <div class="topic-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 17.93c-3.45-1.02-6-4.7-6-8.84V6.3l6-2.25v15.88z"/></svg>
+            </div>
+            <div class="topic-info">
+              <h3>Prevención</h3>
+              <p>Cómo evitar enfermedades comunes como el dengue, la gripe y la neumonía.</p>
+            </div>
+          </div>
+          <span class="chevron">›</span>
+        </button>
+
+        <button class="topic-card" onclick="seleccionarTema('vacunacion')">
+          <div class="topic-left">
+            <div class="topic-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.66 5.41l.92.92-2.69 2.69-.92-.92 2.69-2.69M17.67 3c-.26 0-.51.1-.71.29l-3.12 3.12-1.93-1.91-1.41 1.41 1.42 1.42L3 16.25V21h4.75l8.92-8.92 1.42 1.42 1.41-1.41-1.92-1.92 3.12-3.12c.4-.4.4-1.03.01-1.42l-2.34-2.34c-.2-.19-.45-.29-.7-.29zM6.92 19L5 17.08l8.06-8.06 1.92 1.92L6.92 19z"/></svg>
+            </div>
+            <div class="topic-info">
+              <h3>Vacunación</h3>
+              <p>Qué vacunas corresponden según la edad y para qué sirven.</p>
+            </div>
+          </div>
+          <span class="chevron">›</span>
+        </button>
+
+        <button class="topic-card" onclick="seleccionarTema('servicios')">
+          <div class="topic-left">
+            <div class="topic-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>
+            </div>
+            <div class="topic-info">
+              <h3>Servicios de salud</h3>
+              <p>Seguro Integral de Salud (SIS), citas y líneas de orientación.</p>
+            </div>
+          </div>
+          <span class="chevron">›</span>
+        </button>
+      </div>
+    `;
+  }
+
+  // Mostrar mensaje inicial con las 3 opciones
+  function mostrarMenuEnChat(textoIntro) {
+    actualizarIndicadorTema(null);
+    agregarMensajeChat(textoIntro + obtenerTarjetasOpcionesHTML(), 'bot', null, false);
+  }
+
+  // Cuando el usuario hace clic en una de las 3 tarjetas
+  function seleccionarTema(clave) {
+    actualizarIndicadorTema(clave);
+
+    const etiquetas = {
+      prevencion: "Quiero consultar sobre Prevención",
+      vacunacion: "Quiero consultar sobre Vacunación",
+      servicios: "Quiero consultar sobre Servicios de salud"
+    };
+
+    const docPrincipal = {
+      prevencion: documentosRAG.find(d => d.id === "prevencion_general"),
+      vacunacion: documentosRAG.find(d => d.id === "vacunacion_esquema"),
+      servicios: documentosRAG.find(d => d.id === "servicios_salud")
+    }[clave];
+
+    agregarMensajeChat(etiquetas[clave], 'user');
+    registrarEnHistorial(etiquetas[clave], docPrincipal.categoria);
 
     setTimeout(() => {
-      const listaPasos = info.pasos.map(p => `<li>${p}</li>`).join('');
+      const listaPasos = docPrincipal.pasos.map(p => `<li>${p}</li>`).join('');
       const bloqueAccion = `
         <div class="action-steps">
           <strong>¿Qué debes hacer?</strong>
           <ul>${listaPasos}</ul>
         </div>
+        <p style="margin:8px 0 0 0; font-size:0.85em; color:#475569;">
+          Puedes seguir escribiendo preguntas sobre <strong>${docPrincipal.categoria}</strong> aquí abajo, o cambiar de tema si lo deseas:
+        </p>
       `;
-      agregarMensajeChat(info.respuesta + bloqueAccion, 'bot', info.fuente);
+      agregarMensajeChat(docPrincipal.respuesta + bloqueAccion, 'bot', docPrincipal.fuente, true);
     }, 250);
+  }
+
+  // Motor RAG conversacional (prioriza el tema activo si el usuario sigue preguntando)
+  function recuperarDocumentoRAG(consulta) {
+    const textoNorm = consulta.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const palabrasConsulta = textoNorm.split(/\W+/).filter(p => p.length > 2);
+
+    let mejorDoc = null;
+    let mejorPuntaje = 0;
+
+    documentosRAG.forEach(doc => {
+      let puntaje = 0;
+      doc.keywords.forEach(kw => {
+        if (textoNorm.includes(kw)) {
+          puntaje += kw.includes(" ") ? 4 : 2.5;
+        } else {
+          palabrasConsulta.forEach(pal => {
+            if (kw.startsWith(pal) && pal.length >= 4) puntaje += 1;
+          });
+        }
+      });
+
+      // Bonificación contextual si el documento pertenece al tema en el que está conversando el usuario
+      if (puntaje > 0 && temaActivo && doc.tema === temaActivo) {
+        puntaje += 1.5;
+      }
+
+      if (puntaje > mejorPuntaje) {
+        mejorPuntaje = puntaje;
+        mejorDoc = doc;
+      }
+    });
+
+    if (mejorDoc && mejorPuntaje >= 2) {
+      return mejorDoc;
+    }
+
+    // Si el usuario hace una pregunta corta de seguimiento dentro de un tema activo (ej. "¿Qué más debo saber?" o "¿Y en adultos?")
+    if (temaActivo && (textoNorm.includes("mas") || textoNorm.includes("adulto") || textoNorm.includes("dosis") || textoNorm.includes("cuando") || textoNorm.includes("donde"))) {
+      return documentosRAG.find(d => d.tema === temaActivo);
+    }
+
+    return null;
   }
 
   function procesarConsultaRAG() {
@@ -931,72 +853,85 @@
     const q = texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
     setTimeout(() => {
-      if (q.includes("vacuna") || q.includes("refuerzo") || q.includes("toca") || q.includes("vph") || q.includes("edad") || q.includes("influenza")) {
-        registrarEnHistorial(texto, "Vacunación");
-        const info = corpusTemas.vacunacion;
-        const listaPasos = info.pasos.map(p => `<li>${p}</li>`).join('');
-        agregarMensajeChat(info.respuesta + `<div class="action-steps"><strong>¿Qué debes hacer?</strong><ul>${listaPasos}</ul></div>`, 'bot', info.fuente);
-      } else if (q.includes("preven") || q.includes("dengue") || q.includes("gripe") || q.includes("neumonia") || q.includes("olvide") || q.includes("medicamento")) {
-        registrarEnHistorial(texto, "Prevención");
-        const info = corpusTemas.prevencion;
-        const listaPasos = info.pasos.map(p => `<li>${p}</li>`).join('');
-        agregarMensajeChat(info.respuesta + `<div class="action-steps"><strong>¿Qué debes hacer?</strong><ul>${listaPasos}</ul></div>`, 'bot', info.fuente);
-      } else if (q.includes("sis") || q.includes("cita") || q.includes("emergencia") || q.includes("113") || q.includes("106") || q.includes("servicio")) {
-        registrarEnHistorial(texto, "Servicios de salud");
-        const info = corpusTemas.servicios;
-        const listaPasos = info.pasos.map(p => `<li>${p}</li>`).join('');
-        agregarMensajeChat(info.respuesta + `<div class="action-steps"><strong>¿Qué debes hacer?</strong><ul>${listaPasos}</ul></div>`, 'bot', info.fuente);
-      } else if (q.includes("mis vacunas") || q.includes("mis medicamentos") || q.includes("programado")) {
+      if (q.includes("mis vacunas") || q.includes("mis medicamentos") || q.includes("programado")) {
         registrarEnHistorial(texto, "Mis Recordatorios");
         if (recordatorios.length === 0) {
-          agregarMensajeChat("No tienes recordatorios activos todavía. Ve a la pestaña <strong>Recordatorios</strong> abajo para agendar tu primera dosis.", 'bot', "Registro Clínico Local");
+          agregarMensajeChat("No tienes recordatorios activos todavía. Ve a la pestaña <strong>Recordatorios</strong> abajo para agendar tu primera dosis.", 'bot', "Registro Clínico Local", true);
         } else {
           const lista = recordatorios.map(r => `<li><strong>${r.tipo}:</strong> ${r.nombre} — ${formatearFecha(r.fechaObjetivo)}</li>`).join('');
-          agregarMensajeChat(`Estos son tus recordatorios programados:<div class="action-steps"><strong>Próximas dosis:</strong><ul>${lista}</ul></div>`, 'bot', "Historial Personal Verificado");
+          agregarMensajeChat(`Estos son tus recordatorios programados:<div class="action-steps"><strong>Próximas dosis:</strong><ul>${lista}</ul></div>`, 'bot', "Historial Personal Verificado", true);
         }
-      } else {
-        registrarEnHistorial(texto, "Consulta General");
+        return;
+      }
+
+      const docRecuperado = recuperarDocumentoRAG(texto);
+
+      if (docRecuperado) {
+        actualizarIndicadorTema(docRecuperado.tema);
+        registrarEnHistorial(texto, docRecuperado.categoria);
+        const listaPasos = docRecuperado.pasos.map(p => `<li>${p}</li>`).join('');
         agregarMensajeChat(
-          "Para garantizar información clínica verificada y evitar respuestas imprecisas, selecciona una de las tres áreas (<strong>Prevención, Vacunación o Servicios de salud</strong>) o consulta sobre tus dosis programadas.",
+          docRecuperado.respuesta + `<div class="action-steps"><strong>¿Qué debes hacer?</strong><ul>${listaPasos}</ul></div>`,
           'bot',
-          "Política de Control de Alucinaciones - Arquitectura RAG"
+          docRecuperado.fuente,
+          true
+        );
+      } else {
+        registrarEnHistorial(texto, "Fuera de alcance documental");
+        agregarMensajeChat(
+          "No encontré información sobre esa consulta específica en mi base documental verificada del <strong>MINSA y la OMS</strong>. Para evitar respuestas imprecisas, puedes seguir preguntando sobre <strong>Prevención, Vacunación o Servicios de salud</strong>, o elegir otro tema:",
+          'bot',
+          "Control de Verificabilidad - Arquitectura RAG",
+          true
         );
       }
     }, 250);
   }
 
-  function agregarMensajeChat(htmlTexto, remitente, fuente = null) {
+  function agregarMensajeChat(htmlTexto, remitente, fuente = null, mostrarBotonCambiarTema = false) {
     const chatBox = document.getElementById('chat-box');
     const div = document.createElement('div');
     div.className = `msg ${remitente}`;
-    div.innerHTML = htmlTexto + (fuente ? `<span class="source-tag">Fuente verificada: ${fuente}</span>` : '');
+
+    let contenido = htmlTexto;
+    if (fuente) {
+      contenido += `<span class="source-tag">Fuente verificada: ${fuente}</span>`;
+    }
+    if (remitente === 'bot' && mostrarBotonCambiarTema) {
+      contenido += `
+        <div>
+          <button class="btn-switch-topic" onclick="mostrarMenuEnChat('¿Sobre qué otro tema deseas consultar ahora? Elige una opción o escribe tu pregunta:')">
+            ↩ Elegir otro tema de consulta
+          </button>
+        </div>
+      `;
+    }
+
+    div.innerHTML = contenido;
     chatBox.appendChild(div);
     chatBox.scrollTop = chatBox.scrollHeight;
   }
 
   // ==========================================
-  // 2. DATOS POR USUARIO (HISTORIAL Y RECORDATORIOS)
+  // 2. HISTORIAL Y RECORDATORIOS LOCALES
   // ==========================================
-  let historialConsultas = [];
-  let recordatorios = [];
+  let historialConsultas = JSON.parse(localStorage.getItem('medrag_historial')) || [
+    {
+      pregunta: "¿Los hombres pueden recibir la vacuna contra el VPH?",
+      categoria: "Vacunación",
+      fecha: formatearFecha(new Date().toISOString())
+    }
+  ];
 
-  function claveStorage(tipo) {
-    return sesionActual ? `medrag_${tipo}_${sesionActual.email}` : `medrag_${tipo}`;
-  }
-
-  function cargarDatosDelUsuario() {
-    historialConsultas = JSON.parse(localStorage.getItem(claveStorage('historial'))) || [];
-    recordatorios = JSON.parse(localStorage.getItem(claveStorage('recordatorios'))) || [
-      {
-        id: 1,
-        tipo: 'Vacuna',
-        nombre: 'Refuerzo Influenza Estacional',
-        fechaObjetivo: new Date(Date.now() + 86400000 * 15).toISOString().slice(0, 16),
-        notificado: false
-      }
-    ];
-    guardarYRenderizarRecordatorios();
-  }
+  let recordatorios = JSON.parse(localStorage.getItem('medrag_recordatorios')) || [
+    {
+      id: 1,
+      tipo: 'Vacuna',
+      nombre: 'Refuerzo Influenza Estacional',
+      fechaObjetivo: new Date(Date.now() + 86400000 * 15).toISOString().slice(0, 16),
+      notificado: false
+    }
+  ];
 
   function registrarEnHistorial(pregunta, categoria) {
     historialConsultas.unshift({
@@ -1004,7 +939,7 @@
       categoria,
       fecha: formatearFecha(new Date().toISOString())
     });
-    localStorage.setItem(claveStorage('historial'), JSON.stringify(historialConsultas));
+    localStorage.setItem('medrag_historial', JSON.stringify(historialConsultas));
   }
 
   function renderizarHistorial() {
@@ -1038,7 +973,7 @@
 
   function borrarHistorial() {
     historialConsultas = [];
-    localStorage.removeItem(claveStorage('historial'));
+    localStorage.removeItem('medrag_historial');
     renderizarHistorial();
     alert("Historial borrado correctamente de este dispositivo.");
   }
@@ -1054,7 +989,7 @@
         btn.innerText = "Notificaciones Nativas Activas";
         btn.classList.add('active');
         new Notification("MedRAG Clinical", {
-          body: `Hola ${sesionActual.nombre}, te avisaremos cuando llegue la hora de tu medicamento o vacuna.`
+          body: "Te avisaremos cuando llegue la hora de tu medicamento o vacuna."
         });
       }
     });
@@ -1094,7 +1029,7 @@
   }
 
   function guardarYRenderizarRecordatorios() {
-    localStorage.setItem(claveStorage('recordatorios'), JSON.stringify(recordatorios));
+    localStorage.setItem('medrag_recordatorios', JSON.stringify(recordatorios));
     const contenedor = document.getElementById('lista-recordatorios');
     contenedor.innerHTML = '';
 
@@ -1130,7 +1065,6 @@
   }
 
   setInterval(() => {
-    if (!sesionActual) return;
     const ahora = new Date();
     recordatorios.forEach(item => {
       const objetivo = new Date(item.fechaObjetivo);
@@ -1139,15 +1073,17 @@
         guardarYRenderizarRecordatorios();
         if ("Notification" in window && Notification.permission === "granted") {
           new Notification(`Recordatorio de ${item.tipo} - MedRAG`, {
-            body: `${sesionActual.nombre}, es momento de: ${item.nombre}.`
+            body: `Es momento de: ${item.nombre}.`
           });
         }
       }
     });
   }, 15000);
 
+  // Inicialización de la app
   document.getElementById('fecha-registro').value = new Date(Date.now() + 60000).toISOString().slice(0, 16);
-  cargarInterfazUsuario();
+  guardarYRenderizarRecordatorios();
+  mostrarMenuEnChat("Hola. Soy tu asistente clínico RAG. Elige una de las tres categorías para iniciar tu consulta según guías oficiales del MINSA y la OMS:");
 </script>
 
 </body>
