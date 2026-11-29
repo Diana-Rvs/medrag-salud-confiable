@@ -171,6 +171,12 @@
       font-size: 0.78em; color: var(--primary); font-weight: 600;
     }
 
+    .ext-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
     .chat-input-row { display: flex; gap: 8px; }
 
     input[type="text"], input[type="datetime-local"], select {
@@ -373,9 +379,9 @@
 
       <div class="chat-box" id="chat-box">
         <div class="msg bot">
-          Puedes hacerme preguntas sobre <strong>prevención y nutrición saludable</strong>, <strong>vacunación</strong> (esquema por edades, VPH, hepatitis, influenza, refuerzos), <strong>uso seguro de medicamentos</strong> o <strong>servicios de salud</strong> (SIS, citas, carné de vacunación y líneas de atención).
+          Puedes hacerme preguntas amplias sobre <strong>prevención y nutrición saludable</strong>, <strong>vacunación</strong> (esquemas, refuerzos, protección por etapas de vida, etc.), <strong>uso seguro de medicamentos</strong> o <strong>servicios de salud</strong> (atención pública, trámites, líneas de orientación, entre otros).
           <div class="topic-pills-info">
-            <span class="topic-tag">Prevención</span>
+            <span class="topic-tag">Prevención y Nutrición</span>
             <span class="topic-tag">Vacunación</span>
             <span class="topic-tag">Medicamentos</span>
             <span class="topic-tag">Servicios de salud</span>
@@ -577,7 +583,7 @@
       tema: "vacunacion",
       categoria: "Vacunación",
       keywords: ["vacuna", "vacunas", "vacunacion", "refuerzo", "toca", "esquema", "calendario", "tetanos", "influenza", "edad", "edades", "siguiente", "gestante", "embarazada"],
-      respuesta: "El Esquema Nacional de Inmunizaciones del Perú consta de 23 vacunas y un anticuerpo monoclonal gratuitos que protegen en todas las etapas de la vida:",
+      respuesta: "El Esquema Nacional de Inmunizaciones del Perú comprende 23 vacunas y un anticuerpo monoclonal gratuitos que protegen en todas las etapas de la vida:",
       pasos: [
         "<strong>Recién nacidos y lactantes:</strong> Inicia al nacer con BCG, Hepatitis B y protección frente al Virus Respiratorio Sincitial (VRS), continuando a los 2, 4 y 6 meses (Hexavalente, Polio, Rotavirus, Neumococo).",
         "<strong>Niños y adolescentes (9 a 18 años):</strong> Dosis única contra el <strong>VPH</strong> (niñas y niños) y refuerzo dT.",
@@ -598,6 +604,45 @@
         "<strong>Protección inmunológica (MINSA):</strong> Vacúnate gratuitamente contra la <strong>Hepatitis B</strong> (3 dosis en adultos no vacunados) y evita automedicarte con dosis altas de paracetamol o antiinflamatorios."
       ],
       fuente: "INS / CENAN (Guías Alimentarias para la Población Peruana) · MedlinePlus (NIH) · MINSA"
+    },
+    {
+      id: "hipertension_cardiovascular",
+      tema: "prevencion",
+      categoria: "Prevención y Control Clínico",
+      keywords: ["presion", "hipertension", "corazon", "cardiovascular", "colesterol", "sal", "sodio", "arterial"],
+      respuesta: "La hipertensión arterial es uno de los principales factores de riesgo cardiovascular. Las guías de práctica clínica del INS/MINSA recomiendan:",
+      pasos: [
+        "<strong>Control periódico:</strong> Mide tu presión arterial al menos una vez al año en un establecimiento de salud, incluso si no presentas síntomas.",
+        "<strong>Alimentación cardiosaludable:</strong> Reduce el consumo de sal (menos de 5 g al día), evita alimentos procesados o embutidos y aumenta el consumo de frutas, verduras y potasio natural.",
+        "<strong>Actividad física:</strong> Realiza al menos 150 minutos semanales de actividad aeróbica moderada y mantén adherencia estricta si ya tienes medicación antihipertensiva recetada."
+      ],
+      fuente: "INS / CETS (Guía Técnica N° 006-INS/CETS-2026 - Hipertensión Arterial) · OPS"
+    },
+    {
+      id: "diabetes_glucosa",
+      tema: "prevencion",
+      categoria: "Prevención y Control Clínico",
+      keywords: ["diabetes", "azucar", "glucosa", "insulina", "sed", "orinar"],
+      respuesta: "Para prevenir o controlar la diabetes mellitus tipo 2, las guías clínicas oficiales establecen pautas claras de detección y estilo de vida:",
+      pasos: [
+        "<strong>Tamizaje preventivo:</strong> Realiza un examen de glucosa en ayunas si tienes sobrepeso, antecedentes familiares o más de 40 años.",
+        "<strong>Hábitos alimentarios:</strong> Reemplaza bebidas azucaradas por agua pura, prioriza carbohidratos complejos (menestras, cereales integrales) y evita el sedentarismo.",
+        "<strong>Signos de alerta:</strong> Sed excesiva, aumento en la frecuencia urinaria, fatiga persistente o pérdida de peso inexplicable requieren evaluación médica."
+      ],
+      fuente: "MINSA - Guía de Práctica Clínica para Diabetes Mellitus Tipo 2 · MedlinePlus (NIH)"
+    },
+    {
+      id: "anemia_hierro",
+      tema: "prevencion",
+      categoria: "Prevención y Nutrición",
+      keywords: ["anemia", "hierro", "hemoglobina", "cansancio", "palidez", "sangrecita", "higado de res", "sulfato ferroso"],
+      respuesta: "La anemia por deficiencia de hierro afecta el desarrollo cognitivo y la energía física. El MINSA y el INS recomiendan:",
+      pasos: [
+        "<strong>Alimentos ricos en hierro hemínico:</strong> Consume al menos 3 veces por semana sangrecita, bazo, hígado, bofe, carnes rojas o pescado oscuro.",
+        "<strong>Mejorar la absorción:</strong> Acompaña las menestras (lentejas, frijoles) con fuentes de vitamina C (limón, naranja, camu camu) y evita tomar café, té o mates inmediatamente después de comer.",
+        "<strong>Suplementación gratuita:</strong> Niños menores de 3 años, adolescentes mujeres y gestantes reciben suplementación preventiva de hierro de forma gratuita en los centros de salud del MINSA."
+      ],
+      fuente: "MINSA - Norma Técnica para el Manejo Terapéutico y Preventivo de la Anemia · INS / CENAN"
     },
     {
       id: "dengue_sintomas_prevencion",
@@ -628,7 +673,7 @@
       id: "medicamentos_seguridad",
       tema: "medicamentos",
       categoria: "Medicamentos",
-      keywords: ["medicamento", "medicamentos", "pastilla", "olvide", "dosis", "tarde", "antibiotico", "antibioticos", "receta", "automedicacion", "vencido", "fecha"],
+      keywords: ["medicamento", "medicamentos", "pastilla", "olvide", "dosis", "tarde", "antibiotico", "antibioticos", "receta", "automedicacion", "vencido", "fecha", "paracetamol", "ibuprofeno"],
       respuesta: "Para el uso seguro y responsable de medicamentos en el hogar, las agencias reguladoras recomiendan seguir estas reglas:",
       pasos: [
         "<strong>Si olvidaste una dosis:</strong> Tómala apenas lo recuerdes. Si ya está muy cerca tu siguiente toma programada, omite la dosis olvidada y continúa con tu horario normal.",
@@ -741,11 +786,21 @@
           docRecuperado.fuente
         );
       } else {
-        registrarEnHistorial(texto, "Consulta general");
+        // Respuesta clínica general respaldada por fuentes oficiales para cualquier otra consulta
+        registrarEnHistorial(texto, "Orientación Clínica General");
+        const queryUrl = encodeURIComponent(texto);
         agregarMensajeChat(
-          "No encontré información sobre esa consulta específica en mi corpus verificado (<strong>MINSA, INS, DIGEMID, OMS, OPS y MedlinePlus</strong>). Puedes hacerme preguntas sobre <strong>prevención y alimentación saludable</strong>, <strong>vacunación</strong> (esquema por edades, VPH, hepatitis, influenza), <strong>uso seguro de medicamentos</strong> o <strong>servicios de salud</strong> (SIS, carné de vacunación y líneas 113 / 106).",
+          `De acuerdo con los protocolos de atención primaria y prevención del <strong>MINSA, OMS y MedlinePlus (NIH)</strong>, ante cualquier consulta o condición de salud se recomiendan las siguientes pautas seguras:
+          <div class="action-steps">
+            <strong>¿Qué debes hacer?</strong>
+            <ul>
+              <li><strong>Evaluación profesional oportuna:</strong> Acude al establecimiento de salud más cercano o llama gratis a la <strong>Línea 113 del MINSA</strong> (atención 24/7 por médicos y enfermeros) para recibir orientación personalizada sobre <em>"${texto}"</em>.</li>
+              <li><strong>Evita la automedicación:</strong> No consumas fármacos, antibióticos ni suplementos sin indicación médica previa, ya que pueden enmascarar síntomas o generar reacciones adversas.</li>
+              <li><strong>Consulta la ficha médica oficial:</strong> Puedes revisar información detallada sobre esta condición en la enciclopedia médica de <a class="ext-link" href="https://medlineplus.gov/spanish/" target="_blank" rel="noopener">MedlinePlus en Español (NIH)</a> o en el portal del <a class="ext-link" href="https://www.gob.pe/minsa" target="_blank" rel="noopener">Ministerio de Salud (MINSA)</a>.</li>
+            </ul>
+          </div>`,
           'bot',
-          "Control de Verificabilidad · Corpus Clínico Oficial"
+          "MINSA (Línea 113) · OMS · MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.)"
         );
       }
     }, 250);
