@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedRAG Clinical | Gestor de Salud e Información Confiable</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-soft: #e0f2fe;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --ok-bg: #ecfdf5;
+      --ok-text: #059669;
+      --alert-bg: #fef2f2;
+      --alert-text: #dc2626;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    /* Encabezado Clínico */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 36px; height: 36px;
+      background-color: var(--primary); color: #fff;
+      border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.2rem;
+    }
+    .brand-title { font-size: 1.15rem; font-weight: 700; margin: 0; letter-spacing: -0.3px; }
+    .brand-subtitle { font-size: 0.78rem; color: var(--text-muted); margin: 0; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .ods-pill {
+      background-color: var(--primary-soft); color: var(--primary);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+
+    .btn-emergency {
+      background-color: var(--alert-bg); color: var(--alert-text);
+      border: 1px solid #fecaca; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .btn-emergency:hover { background-color: #fee2e2; }
+
+    /* Contenedor Principal Responsivo (Web + Móvil) */
+    main {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; border-bottom: 1px solid var(--border-light); padding-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.6px;
+      color: var(--text-muted); font-weight: 700; margin: 0;
+    }
+
+    /* Módulo 1: Asistente RAG con Fuentes Verificadas */
+    .rag-badge {
+      font-size: 0.72rem; background: var(--ok-bg); color: var(--ok-text);
+      padding: 3px 10px; border-radius: 999px; font-weight: 600;
+    }
+
+    .chat-box {
+      height: 330px; overflow-y: auto; padding: 14px;
+      background: #f8fafc; border: 1px solid var(--border-light);
+      border-radius: 10px; display: flex; flex-direction: column; gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      max-width: 88%; padding: 11px 14px; border-radius: 10px;
+      font-size: 0.88rem; line-height: 1.45;
+    }
+
+    .msg.bot {
+      background: #ffffff; border: 1px solid var(--border-light);
+      align-self: flex-start; color: var(--text-main);
+    }
+
+    .msg.user {
+      background: var(--primary); color: #ffffff;
+      align-self: flex-end;
+    }
+
+    .source-tag {
+      display: block; margin-top: 8px; padding-top: 6px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.75rem; color: var(--primary); font-weight: 600;
+    }
+
+    .faq-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+    }
+
+    .chip {
+      background: #f1f5f9; border: 1px solid var(--border-light);
+      color: var(--text-main); font-size: 0.76rem; padding: 5px 10px;
+      border-radius: 999px; cursor: pointer; transition: 0.2s;
+    }
+    .chip:hover { background: var(--primary-soft); color: var(--primary); border-color: #bae6fd; }
+
+    .chat-input-row { display: flex; gap: 8px; }
+    input[type="text"], input[type="datetime-local"], select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border-light);
+      border-radius: 8px; font-size: 0.88rem; font-family: inherit;
+      background: #ffffff; color: var(--text-main);
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+    .btn-primary {
+      background: var(--primary); color: #ffffff; border: none;
+      padding: 10px 16px; border-radius: 8px; font-weight: 600;
+      font-size: 0.88rem; cursor: pointer; white-space: nowrap; transition: 0.2s;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    /* Módulo 2: Gestor y Recordatorio de Medicamentos / Vacunas */
+    .form-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
+    }
+    .form-full { grid-column: span 2; }
+
+    .btn-notif {
+      width: 100%; background: var(--primary-soft); color: var(--primary);
+      border: 1px solid #bae6fd; padding: 9px; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; margin-bottom: 14px;
+    }
+    .btn-notif.active { background: var(--ok-bg); color: var(--ok-text); border-color: #a7f3d0; }
+
+    .schedule-list { display: flex; flex-direction: column; gap: 10px; max-height: 290px; overflow-y: auto; }
+
+    .schedule-item {
+      border: 1px solid var(--border-light); border-radius: 10px;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
+      background: #ffffff;
+    }
+
+    .item-type {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 999px; display: inline-block; margin-bottom: 4px;
+    }
+    .type-vacuna { background: #e0f2fe; color: #0369a1; }
+    .type-med { background: #f3e8ff; color: #7e22ce; }
+
+    .item-name { font-weight: 700; font-size: 0.92rem; margin: 0; }
+    .item-time { font-size: 0.78rem; color: var(--text-muted); margin: 2px 0 0 0; }
+
+    .btn-del {
+      background: none; border: 1px solid var(--border-light); color: var(--text-muted);
+      border-radius: 6px; padding: 5px 9px; font-size: 0.75rem; cursor: pointer;
+    }
+    .btn-del:hover { background: var(--alert-bg); color: var(--alert-text); border-color: #fecaca; }
+
+    /* Modal de Emergencia */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+      align-items: center; justify-content: center; z-index: 50; padding: 20px;
+    }
+    .modal-card {
+      background: #ffffff; max-width: 440px; width: 100%; border-radius: 14px;
+      padding: 24px; border-top: 5px solid var(--alert-text);
+    }
+    .emergency-line {
+      display: flex; justify-content: space-between; padding: 10px 12px;
+      background: #f8fafc; border: 1px solid var(--border-light); border-radius: 8px;
+      margin-bottom: 8px; font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">+</div>
+    <div>
+      <h1 class="brand-title">MedRAG Clinical</h1>
+      <p class="brand-subtitle">Gestión de Medicamentos, Vacunas e Información Médica Verificada (RAG)</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span class="ods-pill">ODS 3 · Salud y Bienestar</span>
+    <button class="btn-emergency" onclick="abrirEmergencia()">Líneas de Emergencia</button>
+  </div>
+</header>
+
+<main>
+  <!-- Columna Izquierda: Consulta RAG con Recuperación de Fuentes Confiables -->
+  <section class="card">
+    <div class="section-header">
+      <h2 class="section-title">Asistente Clínico RAG (Fuentes Verificadas)</h2>
+      <span class="rag-badge">Base: OMS / MINSA</span>
+    </div>
+
+    <div class="chat-box" id="chat-box">
+      <div class="msg bot">
+        Hola. Soy tu asistente basado en <strong>Recuperación Aumentada por Generación (RAG)</strong>. Respondo consultas sobre vacunas, medicamentos, refuerzos y signos de alarma usando únicamente guías clínicas oficiales.
+        <span class="source-tag">Fuente verificada: Norma Técnica de Salud - Esquema Nacional de Vacunación</span>
+      </div>
+    </div>
+
+    <div class="faq-chips">
+      <button class="chip" onclick="preguntarRapido('¿Cuándo me toca mi siguiente vacuna o refuerzo?')">¿Cuándo me toca mi siguiente vacuna?</button>
+      <button class="chip" onclick="preguntarRapido('¿Qué efectos secundarios son normales tras vacunarme?')">Efectos post-vacuna</button>
+      <button class="chip" onclick="preguntarRapido('¿Qué hacer si olvidé una dosis de mi medicamento?')">Olvidé una dosis</button>
+      <button class="chip" onclick="preguntarRapido('¿Cuándo acudir a emergencias por fiebre o reacción?')">Signos de emergencia</button>
+    </div>
+
+    <div class="chat-input-row">
+      <input type="text" id="user-query" placeholder="Escribe tu consulta médica o sobre tus vacunas..." onkeypress="if(event.key==='Enter') procesarConsultaRAG()">
+      <button class="btn-primary" onclick="procesarConsultaRAG()">Consultar</button>
+    </div>
+  </section>
+
+  <!-- Columna Derecha: Gestor y Recordatorio de Medicamentos y Vacunas -->
+  <aside class="card">
+    <div class="section-header">
+      <h2 class="section-title">Gestor y Recordatorios</h2>
+    </div>
+
+    <button id="btn-notif" class="btn-notif" onclick="activarNotificaciones()">
+      Activar Notificaciones Nativas del Sistema
+    </button>
+
+    <div class="form-grid">
+      <div>
+        <select id="tipo-registro">
+          <option value="Vacuna">Vacuna / Refuerzo</option>
+          <option value="Medicamento">Medicamento</option>
+        </select>
+      </div>
+      <div>
+        <input type="text" id="nombre-registro" placeholder="Ej. Refuerzo Tétanos / Paracetamol">
+      </div>
+      <div>
+        <input type="datetime-local" id="fecha-registro">
+      </div>
+      <div>
+        <select id="intervalo-registro">
+          <option value="0">Dosis única / Recordatorio exacto</option>
+          <option value="8">Repetir cada 8 horas</option>
+          <option value="12">Repetir cada 12 horas</option>
+          <option value="24">Repetir cada 24 horas</option>
+          <option value="4320">Refuerzo en 6 meses</option>
+          <option value="8760">Refuerzo anual (12 meses)</option>
+        </select>
+      </div>
+      <div class="form-full">
+        <button class="btn-primary" style="width:100%;" onclick="agregarRecordatorio()">
+          + Programar Recordatorio
+        </button>
+      </div>
+    </div>
+
+    <div class="schedule-list" id="lista-recordatorios"></div>
+  </aside>
+</main>
+
+<!-- Modal de Emergencias -->
+<div class="modal-backdrop" id="modal-emergencia">
+  <div class="modal-card">
+    <h3 style="margin-top:0; color:#dc2626;">Atención de Emergencias Médicas</h3>
+    <p style="font-size:0.85rem; color:#475569;">Si presentas dificultad para respirar, hinchazón facial, dolor torácico o fiebre persistente mayor a 39°C, comunícate de inmediato:</p>
+    <div class="emergency-line"><strong>SAMU (Ambulancia Pública)</strong><span>106</span></div>
+    <div class="emergency-line"><strong>Bomberos / Emergencias</strong><span>116</span></div>
+    <div class="emergency-line"><strong>EsSalud (Línea Médica)</strong><span>107</span></div>
+    <div class="emergency-line"><strong>Central Policial</strong><span>105</span></div>
+    <button class="btn-primary" style="width:100%; margin-top:10px; background:#0f172a;" onclick="cerrarEmergencia()">Cerrar</button>
+  </div>
+</div>
+
+<script>
+  // ==========================================
+  // 1. CORPUS DOCUMENTAL VERIFICADO (BASE RAG)
+  // ==========================================
+  const corpusClinico = [
+    {
+      keywords: ["siguiente", "vacuna", "refuerzo", "toca", "esquema", "calendario", "tetanos", "influenza", "covid", "hepatitis"],
+      respuesta: "El intervalo para tu siguiente vacuna depende del biológico aplicado: la vacuna contra la <strong>Influenza</strong> requiere un refuerzo anual (cada 12 meses); la vacuna <strong>Antitetánica (dT)</strong> requiere refuerzos cada 10 años tras completar las 3 dosis iniciales; y la <strong>Hepatitis B</strong> consta de 3 dosis (0, 1 y 6 meses). Puedes registrar tu última dosis en el panel derecho para calcular y agendar automáticamente tu próxima fecha.",
+      fuente: "MINSA - Norma Técnica de Salud N° 196-MINSA/DGIESP (Esquema Nacional de Vacunación)"
+    },
+    {
+      keywords: ["efecto", "secundario", "dolor", "brazo", "fiebre", "leve", "reaccion", "post"],
+      respuesta: "Tras recibir una vacuna es habitual presentar dolor ligero, enrojecimiento o hinchazón en la zona de aplicación, febrícula (< 38 °C) o malestar general durante las primeras 24 a 48 horas. Se recomienda aplicar compresas frías limpias en el brazo y mantener buena hidratación. Evita automedicarte sin indicación médica.",
+      fuente: "Organización Mundial de la Salud (OMS) - Seguridad de las Vacunas"
+    },
+    {
+      keywords: ["olvide", "dosis", "medicamento", "pastilla", "tarde", "atraso"],
+      respuesta: "Si olvidaste tomar una dosis de tu medicamento, tómala tan pronto como lo recuerdes. Sin embargo, si falta poco tiempo para tu siguiente toma programada, omite la dosis olvidada y continúa con tu horario habitual. <strong>Nunca dupliques la dosis</strong> para compensar la anterior.",
+      fuente: "FDA / OMS - Guía de Uso Seguro de Medicamentos en el Hogar"
+    },
+    {
+      keywords: ["emergencia", "urgencia", "alergia", "respirar", "alta", "grave", "ambulancia", "106"],
+      respuesta: "Acude de inmediato a un establecimiento de salud o llama al <strong>106 (SAMU)</strong> si observas signos de alarma: dificultad para respirar, inflamación de labios o párpados, urticaria generalizada, fiebre superior a 39 °C que no cede, o mareos intensos tras administrar un fármaco o vacuna.",
+      fuente: "Protocolo de Atención Prehospitalaria SAMU - Ministerio de Salud"
+    },
+    {
+      keywords: ["antibiotico", "receta", "automedicacion", "infeccion"],
+      respuesta: "Los antibióticos únicamente combaten infecciones bacterianas y no tienen efecto sobre virus (como resfriados o gripe). Deben consumirse exclusivamente bajo prescripción médica y completando todos los días indicados, incluso si los síntomas mejoran antes.",
+      fuente: "OMS - Estrategia Mundial contra la Resistencia Antimicrobiana"
+    }
+  ];
+
+  // Recuperación por similitud léxica (Simulación RAG determinista sobre corpus verificado)
+  function recuperarConocimiento(query) {
+    const q = query.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    let mejorDoc = null;
+    let maxCoincidencias = 0;
+
+    corpusClinico.forEach(doc => {
+      let score = 0;
+      doc.keywords.forEach(kw => {
+        if (q.includes(kw)) score++;
+      });
+      if (score > maxCoincidencias) {
+        maxCoincidencias = score;
+        mejorDoc = doc;
+      }
+    });
+
+    if (mejorDoc && maxCoincidencias > 0) {
+      return mejorDoc;
+    }
+
+    // Si consulta por sus vacunas registradas en el gestor
+    if (q.includes("mis vacunas") || q.includes("mis medicamentos") || q.includes("registrado")) {
+      if (recordatorios.length === 0) {
+        return {
+          respuesta: "Aún no tienes medicamentos ni vacunas registradas en tu gestor personal. Agrégalos en el panel derecho para calcular tus próximas tomas o refuerzos.",
+          fuente: "Registro Clínico Local del Usuario"
+        };
+      }
+      const lista = recordatorios.map(r => `• <strong>${r.tipo}:</strong> ${r.nombre} (Próxima fecha: ${formatearFecha(r.fechaObjetivo)})`).join("<br>");
+      return {
+        respuesta: `Estos son tus próximos recordatorios activos:<br>${lista}`,
+        fuente: "Historial Personal Verificado en el Dispositivo"
+      };
+    }
+
+    return {
+      respuesta: "Para garantizar información médica 100% confiable, mi base de conocimiento responde consultas sobre <strong>calendario de vacunas y refuerzos, manejo de dosis de medicamentos, efectos post-vacunación y signos de emergencia</strong>. Intenta reformular tu pregunta o selecciona una de las consultas frecuentes.",
+      fuente: "Política de Control de Alucinaciones - Arquitectura RAG"
+    };
+  }
+
+  function procesarConsultaRAG() {
+    const input = document.getElementById('user-query');
+    const texto = input.value.trim();
+    if (!texto) return;
+
+    agregarMensajeChat(texto, 'user');
+    input.value = '';
+
+    setTimeout(() => {
+      const resultado = recuperarConocimiento(texto);
+      agregarMensajeChat(resultado.respuesta, 'bot', resultado.fuente);
+    }, 300);
+  }
+
+  function preguntarRapido(pregunta) {
+    document.getElementById('user-query').value = pregunta;
+    procesarConsultaRAG();
+  }
+
+  function agregarMensajeChat(htmlTexto, remitente, fuente = null) {
+    const chatBox = document.getElementById('chat-box');
+    const div = document.createElement('div');
+    div.className = `msg ${remitente}`;
+    div.innerHTML = htmlTexto + (fuente ? `<span class="source-tag">Fuente verificada: ${fuente}</span>` : '');
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  // ==========================================
+  // 2. GESTOR Y NOTIFICACIONES NATIVAS
+  // ==========================================
+  let recordatorios = JSON.parse(localStorage.getItem('medrag_recordatorios')) || [
+    {
+      id: 1,
+      tipo: 'Vacuna',
+      nombre: 'Refuerzo Influenza Estacional',
+      fechaObjetivo: new Date(Date.now() + 86400000 * 15).toISOString().slice(0, 16),
+      notificado: false
+    }
+  ];
+
+  function activarNotificaciones() {
+    if (!("Notification" in window)) {
+      alert("Tu navegador no soporta notificaciones nativas.");
+      return;
+    }
+    Notification.requestPermission().then(permiso => {
+      if (permiso === "granted") {
+        const btn = document.getElementById('btn-notif');
+        btn.innerText = "Notificaciones Nativas Activas";
+        btn.classList.add('active');
+        new Notification("MedRAG Clinical", {
+          body: "Te avisaremos cuando toque tu próximo medicamento o refuerzo de vacuna."
+        });
+      }
+    });
+  }
+
+  function agregarRecordatorio() {
+    const tipo = document.getElementById('tipo-registro').value;
+    const nombre = document.getElementById('nombre-registro').value.trim();
+    const fechaInput = document.getElementById('fecha-registro').value;
+    const horasExtra = parseInt(document.getElementById('intervalo-registro').value, 10);
+
+    if (!nombre || !fechaInput) {
+      alert("Por favor ingresa el nombre y la fecha/hora.");
+      return;
+    }
+
+    let fechaBase = new Date(fechaInput);
+    if (horasExtra > 0) {
+      fechaBase = new Date(fechaBase.getTime() + horasExtra * 3600000);
+    }
+
+    recordatorios.push({
+      id: Date.now(),
+      tipo,
+      nombre,
+      fechaObjetivo: fechaBase.toISOString().slice(0, 16),
+      notificado: false
+    });
+
+    guardarYRenderizar();
+    document.getElementById('nombre-registro').value = '';
+  }
+
+  function eliminarRecordatorio(id) {
+    recordatorios = recordatorios.filter(r => r.id !== id);
+    guardarYRenderizar();
+  }
+
+  function guardarYRenderizar() {
+    localStorage.setItem('medrag_recordatorios', JSON.stringify(recordatorios));
+    const contenedor = document.getElementById('lista-recordatorios');
+    contenedor.innerHTML = '';
+
+    recordatorios.sort((a, b) => new Date(a.fechaObjetivo) - new Date(b.fechaObjetivo));
+
+    recordatorios.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'schedule-item';
+      div.innerHTML = `
+        <div>
+          <span class="item-type ${item.tipo === 'Vacuna' ? 'type-vacuna' : 'type-med'}">${item.tipo}</span>
+          <p class="item-name">${item.nombre}</p>
+          <p class="item-time">Próxima dosis: ${formatearFecha(item.fechaObjetivo)}</p>
+        </div>
+        <button class="btn-del" onclick="eliminarRecordatorio(${item.id})">Quitar</button>
+      `;
+      contenedor.appendChild(div);
+    });
+  }
+
+  function formatearFecha(isoStr) {
+    const f = new Date(isoStr);
+    return f.toLocaleDateString('es-PE', { day: '2-digit', month: 'short', year: 'numeric' }) + ' · ' +
+           f.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  // Verificar cada 15 segundos si llegó la hora de alguna dosis o vacuna
+  setInterval(() => {
+    const ahora = new Date();
+    recordatorios.forEach(item => {
+      const objetivo = new Date(item.fechaObjetivo);
+      if (!item.notificado && ahora >= objetivo) {
+        item.notificado = true;
+        guardarYRenderizar();
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification(`Recordatorio de ${item.tipo} - MedRAG`, {
+            body: `Es momento de: ${item.nombre}.`
+          });
+        }
+      }
+    });
+  }, 15000);
+
+  function abrirEmergencia() { document.getElementById('modal-emergencia').style.display = 'flex'; }
+  function cerrarEmergencia() { document.getElementById('modal-emergencia').style.display = 'none'; }
+
+  // Inicializar fecha por defecto en el formulario
+  document.getElementById('fecha-registro').value = new Date(Date.now() + 60000).toISOString().slice(0, 16);
+  guardarYRenderizar();
+</script>
+
+</body>
+</html>
