@@ -98,13 +98,6 @@
       color: var(--text-muted); font-weight: 700; margin: 0;
     }
 
-    .header-badges { display: flex; align-items: center; gap: 6px; }
-
-    .topic-active-badge {
-      font-size: 0.72em; background: var(--icon-circle); color: var(--primary);
-      padding: 3px 10px; border-radius: 999px; font-weight: 700;
-    }
-
     .rag-badge {
       font-size: 0.72em; background: var(--ok-bg); color: var(--ok-text);
       padding: 3px 10px; border-radius: 999px; font-weight: 600;
@@ -112,7 +105,7 @@
 
     /* Chat RAG */
     .chat-box {
-      height: 430px;
+      height: 410px;
       overflow-y: auto;
       padding: 14px;
       background: #f8fafc;
@@ -125,7 +118,7 @@
     }
 
     .msg {
-      max-width: 92%;
+      max-width: 90%;
       padding: 12px 15px;
       border-radius: 12px;
       font-size: 0.94em;
@@ -145,46 +138,21 @@
       align-self: flex-end;
     }
 
-    /* Las 3 Tarjetas dentro del Chat */
-    .in-chat-topics {
+    .topic-pills-info {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
     }
 
-    .topic-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      width: 100%;
-      text-align: left;
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 11px 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
+    .topic-tag {
+      background: var(--icon-circle);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8em;
+      font-weight: 600;
     }
-
-    .topic-card:hover {
-      border-color: #7dd3fc;
-      background-color: #f0f9ff;
-    }
-
-    .topic-left { display: flex; align-items: center; gap: 12px; }
-
-    .topic-icon {
-      width: 40px; height: 40px; min-width: 40px;
-      border-radius: 50%; background-color: var(--icon-circle); color: var(--primary);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .topic-icon svg { width: 20px; height: 20px; }
-
-    .topic-info h3 { margin: 0 0 2px 0; font-size: 0.98em; font-weight: 700; color: var(--text-main); }
-    .topic-info p { margin: 0; font-size: 0.84em; color: var(--text-muted); line-height: 1.3; }
-    .chevron { color: var(--text-muted); font-weight: bold; }
 
     .action-steps {
       margin-top: 10px;
@@ -201,27 +169,6 @@
       display: block; margin-top: 8px; padding-top: 6px;
       border-top: 1px dashed var(--border-light);
       font-size: 0.78em; color: var(--primary); font-weight: 600;
-    }
-
-    /* Botón opcional dentro del chat para volver a elegir las 3 opciones */
-    .btn-switch-topic {
-      margin-top: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #f1f5f9;
-      border: 1px solid var(--border-light);
-      color: var(--primary);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.78em;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .btn-switch-topic:hover {
-      background: var(--icon-circle);
-      border-color: #7dd3fc;
     }
 
     .chat-input-row { display: flex; gap: 8px; }
@@ -397,6 +344,7 @@
       border-top-color: var(--primary);
       background-color: #f8fbff;
     }
+    .chevron { color: var(--text-muted); font-weight: bold; }
   </style>
 </head>
 <body>
@@ -410,26 +358,34 @@
 </header>
 
 <main>
-  <!-- 1. INICIO: CHAT CONVERSACIONAL RAG -->
+  <!-- 1. INICIO: CHAT DIRECTO RAG + EMERGENCIAS -->
   <section id="view-inicio" class="view-section active">
     <div class="welcome-box">
       <h2>Consulta Clínica y Preventiva</h2>
-      <p>Elige un tema de consulta o escribe tu pregunta directamente. Respondo con respaldo documental del MINSA y la OMS.</p>
+      <p>Escribe tus preguntas sobre prevención, vacunación, medicamentos o servicios de salud. Cada respuesta cita documentos oficiales.</p>
     </div>
 
     <div class="card">
       <div class="section-header">
         <h3 class="section-title">Chat Clínico RAG</h3>
-        <div class="header-badges">
-          <span class="topic-active-badge" id="indicador-tema">Tema: General</span>
-          <span class="rag-badge">Fuentes: OMS / MINSA</span>
+        <span class="rag-badge">MINSA · INS · OMS · OPS · MedlinePlus</span>
+      </div>
+
+      <div class="chat-box" id="chat-box">
+        <div class="msg bot">
+          Puedes hacerme preguntas sobre <strong>prevención y nutrición saludable</strong>, <strong>vacunación</strong> (esquema por edades, VPH, hepatitis, influenza, refuerzos), <strong>uso seguro de medicamentos</strong> o <strong>servicios de salud</strong> (SIS, citas, carné de vacunación y líneas de atención).
+          <div class="topic-pills-info">
+            <span class="topic-tag">Prevención</span>
+            <span class="topic-tag">Vacunación</span>
+            <span class="topic-tag">Medicamentos</span>
+            <span class="topic-tag">Servicios de salud</span>
+          </div>
+          <span class="source-tag">Corpus verificado: MINSA · INS/CENAN · DIGEMID · OMS · OPS · MedlinePlus (NIH)</span>
         </div>
       </div>
 
-      <div class="chat-box" id="chat-box"></div>
-
       <div class="chat-input-row">
-        <input type="text" id="user-query" placeholder="Escribe tu pregunta sobre el tema o inicia una consulta..." onkeypress="if(event.key==='Enter') procesarConsultaRAG()">
+        <input type="text" id="user-query" placeholder="Escribe tu pregunta aquí..." onkeypress="if(event.key==='Enter') procesarConsultaRAG()">
         <button class="btn-primary" onclick="procesarConsultaRAG()">Enviar</button>
       </div>
     </div>
@@ -548,7 +504,7 @@
         ⓘ Información educativa. No reemplaza la consulta con un profesional de salud.
       </div>
       <p class="legal-desc">
-        MedRAG Clinical explica información de documentos oficiales del Ministerio de Salud del Perú (MINSA), el Seguro Integral de Salud (SIS) y la Organización Mundial de la Salud (OMS). No da diagnósticos, dosis de medicamentos, recetas ni tratamientos. Ante una emergencia, llama al 106 (SAMU). Para orientación gratuita, llama a la Línea 113.
+        MedRAG Clinical explica información de documentos oficiales del Ministerio de Salud del Perú (MINSA), Instituto Nacional de Salud (INS), DIGEMID, Seguro Integral de Salud (SIS), Organización Mundial de la Salud (OMS), Organización Panamericana de la Salud (OPS) y MedlinePlus (NIH). No emite diagnósticos médicos ni recetas. Ante una emergencia, llama al 106 (SAMU). Para orientación gratuita, llama a la Línea 113.
       </p>
 
       <h3 class="settings-group-title">Privacidad y almacenamiento local</h3>
@@ -598,208 +554,119 @@
   }
 
   // ==========================================
-  // 1. BASE DOCUMENTAL RAG CON MEMORIA DE TEMA
+  // 1. BASE DOCUMENTAL RAG MULTI-INSTITUCIONAL
   // ==========================================
-  let temaActivo = null; // 'prevencion' | 'vacunacion' | 'servicios' | null
-
-  function actualizarIndicadorTema(clave) {
-    temaActivo = clave;
-    const nombres = {
-      prevencion: "Tema: Prevención",
-      vacunacion: "Tema: Vacunación",
-      servicios: "Tema: Servicios de salud"
-    };
-    document.getElementById('indicador-tema').innerText = clave ? nombres[clave] : "Tema: General";
-  }
+  let temaConversacion = null;
 
   const documentosRAG = [
-    // --- TEMA: VACUNACIÓN ---
     {
       id: "vph_hombres",
       tema: "vacunacion",
       categoria: "Vacunación",
       keywords: ["hombre", "hombres", "varon", "varones", "nino", "ninos", "vph", "papiloma", "cuello uterino", "ets", "transmision sexual", "verrugas"],
-      respuesta: "<strong>Sí, los hombres también pueden y deben recibir la vacuna contra el Virus del Papiloma Humano (VPH).</strong> Aunque se asocia al cáncer de cuello uterino en mujeres, en varones previene verrugas genitales, cáncer de pene, ano y orofaringe, y corta la cadena de transmisión sexual del virus.",
+      respuesta: "<strong>Sí, los hombres también pueden y deben recibir la vacuna contra el Virus del Papiloma Humano (VPH).</strong> Aunque suele asociarse al cáncer de cuello uterino en mujeres, en varones previene verrugas genitales, cáncer de pene, ano y orofaringe, además de cortar la cadena de transmisión sexual del virus.",
       pasos: [
         "<strong>Cobertura gratuita en Perú (MINSA):</strong> Se aplica <strong>1 dosis única</strong> gratuita a niños y adolescentes varones (y mujeres) de <strong>9 a 18 años</strong> que no hayan recibido dosis previas.",
         "<strong>Mayores de 18 años:</strong> Pueden vacunarse en establecimientos privados previa evaluación médica.",
-        "<strong>Nota preventiva:</strong> Protege frente a los tipos de VPH de mayor riesgo, pero no reemplaza el uso de preservativo ante otras ITS."
+        "<strong>Prevención complementaria:</strong> La vacuna protege contra los tipos de VPH de mayor riesgo, pero debe complementarse con el uso de preservativo para prevenir otras infecciones de transmisión sexual."
       ],
-      fuente: "MINSA - RM N° 218-2024/MINSA (Modificatoria NTS N° 196-MINSA/DGIESP - Vacunación VPH)"
+      fuente: "MINSA - NTS N° 246-MINSA/DGIESP-2026 · CDC en Español (Vacuna contra el VPH)"
     },
     {
       id: "vacunacion_esquema",
       tema: "vacunacion",
       categoria: "Vacunación",
-      keywords: ["vacuna", "vacunas", "vacunacion", "refuerzo", "toca", "esquema", "calendario", "tetanos", "influenza", "edad", "edades", "siguiente"],
-      respuesta: "El Esquema Nacional de Vacunación del Perú consta de 23 vacunas gratuitas que protegen en todas las etapas de la vida:",
+      keywords: ["vacuna", "vacunas", "vacunacion", "refuerzo", "toca", "esquema", "calendario", "tetanos", "influenza", "edad", "edades", "siguiente", "gestante", "embarazada"],
+      respuesta: "El Esquema Nacional de Inmunizaciones del Perú consta de 23 vacunas y un anticuerpo monoclonal gratuitos que protegen en todas las etapas de la vida:",
       pasos: [
-        "<strong>Recién nacidos y niños:</strong> Inicia al nacer con BCG y Hepatitis B, continuando a los 2, 4 y 6 meses (Hexavalente, Polio, Rotavirus, Neumococo).",
+        "<strong>Recién nacidos y lactantes:</strong> Inicia al nacer con BCG, Hepatitis B y protección frente al Virus Respiratorio Sincitial (VRS), continuando a los 2, 4 y 6 meses (Hexavalente, Polio, Rotavirus, Neumococo).",
         "<strong>Niños y adolescentes (9 a 18 años):</strong> Dosis única contra el <strong>VPH</strong> (niñas y niños) y refuerzo dT.",
-        "<strong>Adultos:</strong> Vacuna contra la <strong>Influenza</strong> (refuerzo anual), <strong>Antitetánica (dT)</strong> (refuerzo cada 10 años) y <strong>Hepatitis B</strong> (3 dosis).",
-        "<strong>Adulto mayor (60+ años):</strong> Vacuna anual contra Influenza y dosis única contra Neumococo."
+        "<strong>Gestantes:</strong> Vacuna dTpa (entre las 20 y 36 semanas) e Influenza en cualquier trimestre.",
+        "<strong>Adultos y adultos mayores:</strong> Refuerzo anual contra <strong>Influenza</strong>, <strong>Antitetánica (dT)</strong> cada 10 años, <strong>Hepatitis B</strong> (3 dosis) y <strong>Neumococo</strong> en mayores de 60 años."
       ],
-      fuente: "MINSA - Norma Técnica de Salud N° 196-MINSA/DGIESP (Esquema Nacional de Inmunizaciones)"
+      fuente: "MINSA - RM N° 561-2026-MINSA (NTS N° 246-MINSA/DGIESP-2026) · OPS"
+    },
+    {
+      id: "higado_salud_nutricion",
+      tema: "prevencion",
+      categoria: "Prevención y Nutrición",
+      keywords: ["higado", "hepatica", "hepatitis", "cirrosis", "higado graso", "alimento", "alimentos", "dieta", "comer", "nutricion"],
+      respuesta: "Para proteger la salud del hígado y prevenir el hígado graso o infecciones hepáticas, las guías nutricionales y clínicas oficiales recomiendan:",
+      pasos: [
+        "<strong>Alimentación protectora (INS / MedlinePlus):</strong> Prioriza verduras sin almidón (mitad del plato), frutas enteras, legumbres (lentejas, frijoles), cereales integrales (avena, quinua) y grasas saludables como pescado azul, palta, nueces y aceite de oliva.",
+        "<strong>Qué reducir o evitar:</strong> Limita productos ultraprocesados, azúcares añadidos (gaseosas, jugos envasados), grasas saturadas y bebidas alcohólicas.",
+        "<strong>Protección inmunológica (MINSA):</strong> Vacúnate gratuitamente contra la <strong>Hepatitis B</strong> (3 dosis en adultos no vacunados) y evita automedicarte con dosis altas de paracetamol o antiinflamatorios."
+      ],
+      fuente: "INS / CENAN (Guías Alimentarias para la Población Peruana) · MedlinePlus (NIH) · MINSA"
+    },
+    {
+      id: "dengue_sintomas_prevencion",
+      tema: "prevencion",
+      categoria: "Prevención",
+      keywords: ["dengue", "zancudo", "mosquito", "mosquitos", "fiebre", "alarma", "agua", "recipientes"],
+      respuesta: "El dengue es una infección viral transmitida por el zancudo <em>Aedes aegypti</em>. Las guías epidemiológicas indican medidas de prevención y detección temprana de signos de alarma:",
+      pasos: [
+        "<strong>Prevención en casa:</strong> Lava, escobilla y tapa herméticamente los recipientes donde almacenas agua; elimina llantas, botellas o floreros con agua estancada.",
+        "<strong>Signos de alarma (acudir de inmediato al centro de salud):</strong> Dolor abdominal intenso y continuo, vómitos persistentes, sangrado de encías o nariz, somnolencia o irritabilidad.",
+        "<strong>Advertencia farmacológica:</strong> Ante sospecha de dengue, <strong>nunca tomes ibuprofeno, naproxeno ni aspirina</strong> porque aumentan el riesgo de hemorragia; acude a evaluación médica."
+      ],
+      fuente: "CDC Perú (MINSA) · OPS - Guías para la Atención de Enfermos con Dengue · DIGEMID"
+    },
+    {
+      id: "prevencion_respiratoria",
+      tema: "prevencion",
+      categoria: "Prevención",
+      keywords: ["prevencion", "prevenir", "gripe", "neumonia", "resfriado", "tos", "lavado", "manos", "enfermedades"],
+      respuesta: "Para prevenir infecciones respiratorias agudas como la gripe estacional y la neumonía, las autoridades sanitarias recomiendan:",
+      pasos: [
+        "<strong>Inmunización anual:</strong> Aplícate la vacuna contra la influenza cada año y contra el neumococo según tu grupo de riesgo o edad.",
+        "<strong>Higiene y ventilación:</strong> Lávate las manos con agua y jabón durante al menos 20 segundos, cubre tu boca y nariz al toser con el antebrazo y mantén ventilados los ambientes cerrados."
+      ],
+      fuente: "OMS · MINSA - Dirección General de Intervenciones Estratégicas en Salud Pública (DGIESP)"
+    },
+    {
+      id: "medicamentos_seguridad",
+      tema: "medicamentos",
+      categoria: "Medicamentos",
+      keywords: ["medicamento", "medicamentos", "pastilla", "olvide", "dosis", "tarde", "antibiotico", "antibioticos", "receta", "automedicacion", "vencido", "fecha"],
+      respuesta: "Para el uso seguro y responsable de medicamentos en el hogar, las agencias reguladoras recomiendan seguir estas reglas:",
+      pasos: [
+        "<strong>Si olvidaste una dosis:</strong> Tómala apenas lo recuerdes. Si ya está muy cerca tu siguiente toma programada, omite la dosis olvidada y continúa con tu horario normal.",
+        "<strong>Regla de seguridad:</strong> <strong>Nunca dupliques la dosis</strong> para compensar una toma olvidada.",
+        "<strong>Antibióticos:</strong> Solo sirven contra infecciones bacterianas (no contra virus como gripe o resfriado), requieren receta médica y deben completarse exactamente los días indicados.",
+        "<strong>Conservación:</strong> Verifica la fecha de vencimiento antes de consumir y no guardes medicamentos en lugares húmedos como el baño."
+      ],
+      fuente: "DIGEMID (Perú) · FDA en Español · MedlinePlus (NIH)"
     },
     {
       id: "efectos_vacuna",
       tema: "vacunacion",
       categoria: "Vacunación",
-      keywords: ["efecto", "efectos", "secundario", "dolor", "brazo", "fiebre", "hinchazon", "reaccion", "post"],
+      keywords: ["efecto", "efectos", "secundario", "dolor", "brazo", "hinchazon", "reaccion", "post"],
       respuesta: "Tras recibir una vacuna, es normal que el sistema inmunológico genere una respuesta leve durante las primeras 24 a 48 horas:",
       pasos: [
-        "<strong>Síntomas esperados:</strong> Dolor o enrojecimiento en el brazo donde se aplicó, febrícula (< 38 °C) o cansancio ligero.",
-        "<strong>Qué hacer en casa:</strong> Aplica un paño limpio y frío sobre la zona y mantente hidratado.",
+        "<strong>Síntomas esperados:</strong> Dolor, enrojecimiento o ligera hinchazón en el brazo, febrícula (< 38 °C) o cansancio leve.",
+        "<strong>Qué hacer en casa:</strong> Aplica un paño limpio y frío sobre la zona y mantente bien hidratado.",
         "<strong>Cuándo acudir al médico:</strong> Si la fiebre supera los 39 °C o aparece dificultad para respirar, acude de inmediato a un establecimiento de salud."
       ],
-      fuente: "Organización Mundial de la Salud (OMS) - Seguridad de las Vacunas"
+      fuente: "Organización Mundial de la Salud (OMS) · MedlinePlus (NIH)"
     },
-    {
-      id: "hepatitis_vacuna",
-      tema: "vacunacion",
-      categoria: "Vacunación / Prevención",
-      keywords: ["higado", "hepatica", "hepatitis", "cirrosis"],
-      respuesta: "Frente a enfermedades virales que afectan al hígado (Hepatitis A y Hepatitis B), el MINSA dispone de vacunación preventiva gratuita. Ten en cuenta que esta plataforma no prescribe dietas ni listas de alimentos terapéuticos.",
-      pasos: [
-        "<strong>Vacuna contra Hepatitis B:</strong> Previene infecciones crónicas del hígado y cirrosis. En adultos no vacunados (15 a 59 años) consta de <strong>3 dosis gratuitas</strong> (0, 1 y 6 meses).",
-        "<strong>Vacuna contra Hepatitis A:</strong> Dosis única a los 15 meses de edad para evitar infección hepática por agua o alimentos contaminados.",
-        "<strong>Recomendación médica:</strong> Evita la automedicación y consulta a un médico o nutricionista para pautas alimentarias."
-      ],
-      fuente: "MINSA - Norma Técnica de Prevención y Control de Hepatitis Viral B"
-    },
-
-    // --- TEMA: PREVENCIÓN ---
-    {
-      id: "prevencion_general",
-      tema: "prevencion",
-      categoria: "Prevención",
-      keywords: ["prevencion", "prevenir", "dengue", "gripe", "neumonia", "evitar", "zancudo", "mosquitos", "enfermedades"],
-      respuesta: "Para prevenir infecciones respiratorias estacionales (gripe, neumonía) y enfermedades transmitidas por vectores (dengue), las guías del MINSA establecen medidas concretas en el hogar:",
-      pasos: [
-        "<strong>Dengue:</strong> Lava, escobilla y tapa bien todos los recipientes donde almacenas agua; elimina objetos en desuso que acumulen agua de lluvia.",
-        "<strong>Gripe y Neumonía:</strong> Ventila los ambientes cerrados, lávate las manos con agua y jabón por 20 segundos y mantén al día tu vacuna anual contra influenza y neumococo.",
-        "<strong>Uso seguro de medicamentos:</strong> Nunca te automediques con antibióticos ni dupliques dosis olvidadas."
-      ],
-      fuente: "MINSA - Dirección General de Intervenciones Estratégicas en Salud Pública (DGIESP)"
-    },
-    {
-      id: "medicamentos_dosis",
-      tema: "prevencion",
-      categoria: "Prevención / Medicamentos",
-      keywords: ["medicamento", "medicamentos", "pastilla", "olvide", "dosis", "tarde", "antibiotico", "receta", "automedicacion"],
-      respuesta: "Para el uso seguro de medicamentos en el hogar y manejo correcto de horarios:",
-      pasos: [
-        "<strong>Si olvidaste una dosis:</strong> Tómala tan pronto como lo recuerdes. Si falta poco para tu siguiente toma programada, omite la olvidada y continúa con tu horario habitual.",
-        "<strong>Regla de seguridad:</strong> <strong>Nunca dupliques la dosis</strong> para compensar una toma olvidada.",
-        "<strong>Antibióticos:</strong> Solo actúan contra bacterias, nunca contra virus (resfriados), y deben completarse exactamente los días recetados por el médico."
-      ],
-      fuente: "FDA / OMS - Guía de Uso Seguro de Medicamentos en el Hogar"
-    },
-
-    // --- TEMA: SERVICIOS DE SALUD ---
     {
       id: "servicios_salud",
       tema: "servicios",
       categoria: "Servicios de salud",
-      keywords: ["servicios", "sis", "seguro", "citas", "orientacion", "emergencia", "urgencia", "113", "106", "carnet", "certificado", "donde"],
-      respuesta: "Puedes recibir orientación médica gratuita, revisar tu carné oficial de vacunas o verificar tu cobertura pública a través de los canales oficiales del Estado:",
+      keywords: ["servicios", "sis", "seguro", "citas", "orientacion", "emergencia", "urgencia", "113", "106", "carnet", "certificado", "donde", "dni"],
+      respuesta: "Puedes recibir orientación médica gratuita, revisar tu carné oficial de vacunas o verificar tu cobertura pública a través de los canales oficiales:",
       pasos: [
         "<strong>Orientación Médica 24/7:</strong> Llama gratis al <strong>113</strong> (opción 3 para medicina o enfermería) desde cualquier teléfono.",
         "<strong>Carné de Vacunación Digital:</strong> Consulta qué vacunas te han aplicado en <em>carnetvacunacion.minsa.gob.pe</em> ingresando tu DNI.",
-        "<strong>Afiliación SIS y Citas:</strong> Acude con tu DNI al centro de salud más cercano a tu domicilio.",
-        "<strong>Emergencias Médicas:</strong> Ante dificultad para respirar, reacción alérgica severa o fiebre >39°C, llama al <strong>106 (SAMU)</strong>."
+        "<strong>Afiliación SIS y Citas:</strong> Acude con tu DNI al establecimiento de salud más cercano a tu domicilio; las vacunas del esquema regular son gratuitas sin importar tu tipo de seguro.",
+        "<strong>Emergencias Médicas:</strong> Ante dificultad para respirar, reacción alérgica severa o dolor intenso, llama al <strong>106 (SAMU)</strong>."
       ],
-      fuente: "Plataforma Digital Única del Estado Peruano - Servicios de Salud MINSA / SIS"
+      fuente: "MINSA · Seguro Integral de Salud (SIS) · Plataforma Digital del Estado Peruano"
     }
   ];
 
-  // Bloque reutilizable con las 3 tarjetas de selección de tema
-  function obtenerTarjetasOpcionesHTML() {
-    return `
-      <div class="in-chat-topics">
-        <button class="topic-card" onclick="seleccionarTema('prevencion')">
-          <div class="topic-left">
-            <div class="topic-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 17.93c-3.45-1.02-6-4.7-6-8.84V6.3l6-2.25v15.88z"/></svg>
-            </div>
-            <div class="topic-info">
-              <h3>Prevención</h3>
-              <p>Cómo evitar enfermedades comunes como el dengue, la gripe y la neumonía.</p>
-            </div>
-          </div>
-          <span class="chevron">›</span>
-        </button>
-
-        <button class="topic-card" onclick="seleccionarTema('vacunacion')">
-          <div class="topic-left">
-            <div class="topic-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.66 5.41l.92.92-2.69 2.69-.92-.92 2.69-2.69M17.67 3c-.26 0-.51.1-.71.29l-3.12 3.12-1.93-1.91-1.41 1.41 1.42 1.42L3 16.25V21h4.75l8.92-8.92 1.42 1.42 1.41-1.41-1.92-1.92 3.12-3.12c.4-.4.4-1.03.01-1.42l-2.34-2.34c-.2-.19-.45-.29-.7-.29zM6.92 19L5 17.08l8.06-8.06 1.92 1.92L6.92 19z"/></svg>
-            </div>
-            <div class="topic-info">
-              <h3>Vacunación</h3>
-              <p>Qué vacunas corresponden según la edad y para qué sirven.</p>
-            </div>
-          </div>
-          <span class="chevron">›</span>
-        </button>
-
-        <button class="topic-card" onclick="seleccionarTema('servicios')">
-          <div class="topic-left">
-            <div class="topic-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>
-            </div>
-            <div class="topic-info">
-              <h3>Servicios de salud</h3>
-              <p>Seguro Integral de Salud (SIS), citas y líneas de orientación.</p>
-            </div>
-          </div>
-          <span class="chevron">›</span>
-        </button>
-      </div>
-    `;
-  }
-
-  // Mostrar mensaje inicial con las 3 opciones
-  function mostrarMenuEnChat(textoIntro) {
-    actualizarIndicadorTema(null);
-    agregarMensajeChat(textoIntro + obtenerTarjetasOpcionesHTML(), 'bot', null, false);
-  }
-
-  // Cuando el usuario hace clic en una de las 3 tarjetas
-  function seleccionarTema(clave) {
-    actualizarIndicadorTema(clave);
-
-    const etiquetas = {
-      prevencion: "Quiero consultar sobre Prevención",
-      vacunacion: "Quiero consultar sobre Vacunación",
-      servicios: "Quiero consultar sobre Servicios de salud"
-    };
-
-    const docPrincipal = {
-      prevencion: documentosRAG.find(d => d.id === "prevencion_general"),
-      vacunacion: documentosRAG.find(d => d.id === "vacunacion_esquema"),
-      servicios: documentosRAG.find(d => d.id === "servicios_salud")
-    }[clave];
-
-    agregarMensajeChat(etiquetas[clave], 'user');
-    registrarEnHistorial(etiquetas[clave], docPrincipal.categoria);
-
-    setTimeout(() => {
-      const listaPasos = docPrincipal.pasos.map(p => `<li>${p}</li>`).join('');
-      const bloqueAccion = `
-        <div class="action-steps">
-          <strong>¿Qué debes hacer?</strong>
-          <ul>${listaPasos}</ul>
-        </div>
-        <p style="margin:8px 0 0 0; font-size:0.85em; color:#475569;">
-          Puedes seguir escribiendo preguntas sobre <strong>${docPrincipal.categoria}</strong> aquí abajo, o cambiar de tema si lo deseas:
-        </p>
-      `;
-      agregarMensajeChat(docPrincipal.respuesta + bloqueAccion, 'bot', docPrincipal.fuente, true);
-    }, 250);
-  }
-
-  // Motor RAG conversacional (prioriza el tema activo si el usuario sigue preguntando)
   function recuperarDocumentoRAG(consulta) {
     const textoNorm = consulta.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const palabrasConsulta = textoNorm.split(/\W+/).filter(p => p.length > 2);
@@ -819,8 +686,7 @@
         }
       });
 
-      // Bonificación contextual si el documento pertenece al tema en el que está conversando el usuario
-      if (puntaje > 0 && temaActivo && doc.tema === temaActivo) {
+      if (puntaje > 0 && temaConversacion && doc.tema === temaConversacion) {
         puntaje += 1.5;
       }
 
@@ -834,9 +700,8 @@
       return mejorDoc;
     }
 
-    // Si el usuario hace una pregunta corta de seguimiento dentro de un tema activo (ej. "¿Qué más debo saber?" o "¿Y en adultos?")
-    if (temaActivo && (textoNorm.includes("mas") || textoNorm.includes("adulto") || textoNorm.includes("dosis") || textoNorm.includes("cuando") || textoNorm.includes("donde"))) {
-      return documentosRAG.find(d => d.tema === temaActivo);
+    if (temaConversacion && (textoNorm.includes("mas") || textoNorm.includes("adulto") || textoNorm.includes("dosis") || textoNorm.includes("cuando") || textoNorm.includes("donde"))) {
+      return documentosRAG.find(d => d.tema === temaConversacion);
     }
 
     return null;
@@ -856,10 +721,10 @@
       if (q.includes("mis vacunas") || q.includes("mis medicamentos") || q.includes("programado")) {
         registrarEnHistorial(texto, "Mis Recordatorios");
         if (recordatorios.length === 0) {
-          agregarMensajeChat("No tienes recordatorios activos todavía. Ve a la pestaña <strong>Recordatorios</strong> abajo para agendar tu primera dosis.", 'bot', "Registro Clínico Local", true);
+          agregarMensajeChat("No tienes recordatorios activos todavía. Puedes agendar tu primera dosis desde la pestaña <strong>Recordatorios</strong> en la barra inferior.", 'bot', "Registro Clínico Local");
         } else {
           const lista = recordatorios.map(r => `<li><strong>${r.tipo}:</strong> ${r.nombre} — ${formatearFecha(r.fechaObjetivo)}</li>`).join('');
-          agregarMensajeChat(`Estos son tus recordatorios programados:<div class="action-steps"><strong>Próximas dosis:</strong><ul>${lista}</ul></div>`, 'bot', "Historial Personal Verificado", true);
+          agregarMensajeChat(`Estos son tus recordatorios programados:<div class="action-steps"><strong>Próximas dosis:</strong><ul>${lista}</ul></div>`, 'bot', "Historial Personal Verificado");
         }
         return;
       }
@@ -867,47 +732,30 @@
       const docRecuperado = recuperarDocumentoRAG(texto);
 
       if (docRecuperado) {
-        actualizarIndicadorTema(docRecuperado.tema);
+        temaConversacion = docRecuperado.tema;
         registrarEnHistorial(texto, docRecuperado.categoria);
         const listaPasos = docRecuperado.pasos.map(p => `<li>${p}</li>`).join('');
         agregarMensajeChat(
           docRecuperado.respuesta + `<div class="action-steps"><strong>¿Qué debes hacer?</strong><ul>${listaPasos}</ul></div>`,
           'bot',
-          docRecuperado.fuente,
-          true
+          docRecuperado.fuente
         );
       } else {
-        registrarEnHistorial(texto, "Fuera de alcance documental");
+        registrarEnHistorial(texto, "Consulta general");
         agregarMensajeChat(
-          "No encontré información sobre esa consulta específica en mi base documental verificada del <strong>MINSA y la OMS</strong>. Para evitar respuestas imprecisas, puedes seguir preguntando sobre <strong>Prevención, Vacunación o Servicios de salud</strong>, o elegir otro tema:",
+          "No encontré información sobre esa consulta específica en mi corpus verificado (<strong>MINSA, INS, DIGEMID, OMS, OPS y MedlinePlus</strong>). Puedes hacerme preguntas sobre <strong>prevención y alimentación saludable</strong>, <strong>vacunación</strong> (esquema por edades, VPH, hepatitis, influenza), <strong>uso seguro de medicamentos</strong> o <strong>servicios de salud</strong> (SIS, carné de vacunación y líneas 113 / 106).",
           'bot',
-          "Control de Verificabilidad - Arquitectura RAG",
-          true
+          "Control de Verificabilidad · Corpus Clínico Oficial"
         );
       }
     }, 250);
   }
 
-  function agregarMensajeChat(htmlTexto, remitente, fuente = null, mostrarBotonCambiarTema = false) {
+  function agregarMensajeChat(htmlTexto, remitente, fuente = null) {
     const chatBox = document.getElementById('chat-box');
     const div = document.createElement('div');
     div.className = `msg ${remitente}`;
-
-    let contenido = htmlTexto;
-    if (fuente) {
-      contenido += `<span class="source-tag">Fuente verificada: ${fuente}</span>`;
-    }
-    if (remitente === 'bot' && mostrarBotonCambiarTema) {
-      contenido += `
-        <div>
-          <button class="btn-switch-topic" onclick="mostrarMenuEnChat('¿Sobre qué otro tema deseas consultar ahora? Elige una opción o escribe tu pregunta:')">
-            ↩ Elegir otro tema de consulta
-          </button>
-        </div>
-      `;
-    }
-
-    div.innerHTML = contenido;
+    div.innerHTML = htmlTexto + (fuente ? `<span class="source-tag">Fuente verificada: ${fuente}</span>` : '');
     chatBox.appendChild(div);
     chatBox.scrollTop = chatBox.scrollHeight;
   }
@@ -1080,10 +928,8 @@
     });
   }, 15000);
 
-  // Inicialización de la app
   document.getElementById('fecha-registro').value = new Date(Date.now() + 60000).toISOString().slice(0, 16);
   guardarYRenderizarRecordatorios();
-  mostrarMenuEnChat("Hola. Soy tu asistente clínico RAG. Elige una de las tres categorías para iniciar tu consulta según guías oficiales del MINSA y la OMS:");
 </script>
 
 </body>
