@@ -142,7 +142,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .topic-tag {
@@ -379,14 +379,13 @@
 
       <div class="chat-box" id="chat-box">
         <div class="msg bot">
-          Puedes hacerme preguntas amplias sobre <strong>prevención y nutrición saludable</strong>, <strong>vacunación</strong> (esquemas, refuerzos, protección por etapas de vida, etc.), <strong>uso seguro de medicamentos</strong> o <strong>servicios de salud</strong> (atención pública, trámites, líneas de orientación, entre otros).
+          Puedes hacerme preguntas amplias sobre <strong>prevención y nutrición saludable</strong>, <strong>vacunación</strong>, <strong>uso seguro de medicamentos</strong> o <strong>servicios de salud</strong>, entre otros temas médicos y preventivos.
           <div class="topic-pills-info">
             <span class="topic-tag">Prevención y Nutrición</span>
             <span class="topic-tag">Vacunación</span>
             <span class="topic-tag">Medicamentos</span>
             <span class="topic-tag">Servicios de salud</span>
           </div>
-          <span class="source-tag">Corpus verificado: MINSA · INS/CENAN · DIGEMID · OMS · OPS · MedlinePlus (NIH)</span>
         </div>
       </div>
 
@@ -572,102 +571,154 @@
       keywords: ["hombre", "hombres", "varon", "varones", "nino", "ninos", "vph", "papiloma", "cuello uterino", "ets", "transmision sexual", "verrugas"],
       respuesta: "<strong>Sí, los hombres también pueden y deben recibir la vacuna contra el Virus del Papiloma Humano (VPH).</strong> Aunque suele asociarse al cáncer de cuello uterino en mujeres, en varones previene verrugas genitales, cáncer de pene, ano y orofaringe, además de cortar la cadena de transmisión sexual del virus.",
       pasos: [
-        "<strong>Cobertura gratuita en Perú (MINSA):</strong> Se aplica <strong>1 dosis única</strong> gratuita a niños y adolescentes varones (y mujeres) de <strong>9 a 18 años</strong> que no hayan recibido dosis previas.",
+        "<strong>Cobertura gratuita en Perú (MINSA):</strong> Se aplica <strong>1 dosis única</strong> gratuita a niños y adolescentes varones y mujeres de <strong>9 a 18 años</strong> que no hayan recibido dosis previas.",
         "<strong>Mayores de 18 años:</strong> Pueden vacunarse en establecimientos privados previa evaluación médica.",
         "<strong>Prevención complementaria:</strong> La vacuna protege contra los tipos de VPH de mayor riesgo, pero debe complementarse con el uso de preservativo para prevenir otras infecciones de transmisión sexual."
       ],
-      fuente: "MINSA - NTS N° 246-MINSA/DGIESP-2026 · CDC en Español (Vacuna contra el VPH)"
+      fuente: "MINSA - NTS N° 246-MINSA/DGIESP-2026 · CDC en Español"
     },
     {
       id: "vacunacion_esquema",
       tema: "vacunacion",
       categoria: "Vacunación",
-      keywords: ["vacuna", "vacunas", "vacunacion", "refuerzo", "toca", "esquema", "calendario", "tetanos", "influenza", "edad", "edades", "siguiente", "gestante", "embarazada"],
+      keywords: ["vacuna", "vacunas", "vacunacion", "refuerzo", "toca", "esquema", "calendario", "tetanos", "influenza", "edad", "edades", "siguiente", "gestante", "embarazada", "bebe", "nino"],
       respuesta: "El Esquema Nacional de Inmunizaciones del Perú comprende 23 vacunas y un anticuerpo monoclonal gratuitos que protegen en todas las etapas de la vida:",
       pasos: [
-        "<strong>Recién nacidos y lactantes:</strong> Inicia al nacer con BCG, Hepatitis B y protección frente al Virus Respiratorio Sincitial (VRS), continuando a los 2, 4 y 6 meses (Hexavalente, Polio, Rotavirus, Neumococo).",
-        "<strong>Niños y adolescentes (9 a 18 años):</strong> Dosis única contra el <strong>VPH</strong> (niñas y niños) y refuerzo dT.",
-        "<strong>Gestantes:</strong> Vacuna dTpa (entre las 20 y 36 semanas) e Influenza en cualquier trimestre.",
-        "<strong>Adultos y adultos mayores:</strong> Refuerzo anual contra <strong>Influenza</strong>, <strong>Antitetánica (dT)</strong> cada 10 años, <strong>Hepatitis B</strong> (3 dosis) y <strong>Neumococo</strong> en mayores de 60 años."
+        "<strong>Recién nacidos y lactantes:</strong> Inicia al nacer con BCG, Hepatitis B y protección frente al Virus Respiratorio Sincitial, continuando a los 2, 4 y 6 meses con Hexavalente, Polio, Rotavirus y Neumococo.",
+        "<strong>Niños y adolescentes de 9 a 18 años:</strong> Dosis única contra el <strong>VPH</strong> para niñas y niños, y refuerzo dT.",
+        "<strong>Gestantes:</strong> Vacuna dTpa entre las 20 y 36 semanas e Influenza en cualquier trimestre.",
+        "<strong>Adultos y adultos mayores:</strong> Refuerzo anual contra <strong>Influenza</strong>, <strong>Antitetánica</strong> cada 10 años, <strong>Hepatitis B</strong> en 3 dosis y <strong>Neumococo</strong> en mayores de 60 años."
       ],
-      fuente: "MINSA - RM N° 561-2026-MINSA (NTS N° 246-MINSA/DGIESP-2026) · OPS"
+      fuente: "MINSA - RM N° 561-2026-MINSA · OPS"
     },
     {
       id: "higado_salud_nutricion",
       tema: "prevencion",
       categoria: "Prevención y Nutrición",
-      keywords: ["higado", "hepatica", "hepatitis", "cirrosis", "higado graso", "alimento", "alimentos", "dieta", "comer", "nutricion"],
+      keywords: ["higado", "hepatica", "hepatitis", "cirrosis", "higado graso", "alimento", "alimentos", "dieta", "comer", "nutricion", "saludable"],
       respuesta: "Para proteger la salud del hígado y prevenir el hígado graso o infecciones hepáticas, las guías nutricionales y clínicas oficiales recomiendan:",
       pasos: [
-        "<strong>Alimentación protectora (INS / MedlinePlus):</strong> Prioriza verduras sin almidón (mitad del plato), frutas enteras, legumbres (lentejas, frijoles), cereales integrales (avena, quinua) y grasas saludables como pescado azul, palta, nueces y aceite de oliva.",
-        "<strong>Qué reducir o evitar:</strong> Limita productos ultraprocesados, azúcares añadidos (gaseosas, jugos envasados), grasas saturadas y bebidas alcohólicas.",
-        "<strong>Protección inmunológica (MINSA):</strong> Vacúnate gratuitamente contra la <strong>Hepatitis B</strong> (3 dosis en adultos no vacunados) y evita automedicarte con dosis altas de paracetamol o antiinflamatorios."
+        "<strong>Alimentación protectora:</strong> Prioriza verduras sin almidón en la mitad del plato, frutas enteras, legumbres como lentejas o frijoles, cereales integrales como avena o quinua y grasas saludables como pescado azul, palta, nueces y aceite de oliva.",
+        "<strong>Qué reducir o evitar:</strong> Limita productos ultraprocesados, azúcares añadidos como gaseosas y jugos envasados, grasas saturadas y bebidas alcohólicas.",
+        "<strong>Protección inmunológica:</strong> Vacúnate gratuitamente contra la <strong>Hepatitis B</strong> y evita automedicarte con dosis altas de paracetamol o antiinflamatorios."
       ],
-      fuente: "INS / CENAN (Guías Alimentarias para la Población Peruana) · MedlinePlus (NIH) · MINSA"
+      fuente: "INS / CENAN (Guías Alimentarias) · MedlinePlus (NIH) · MINSA"
     },
     {
       id: "hipertension_cardiovascular",
       tema: "prevencion",
       categoria: "Prevención y Control Clínico",
-      keywords: ["presion", "hipertension", "corazon", "cardiovascular", "colesterol", "sal", "sodio", "arterial"],
-      respuesta: "La hipertensión arterial es uno de los principales factores de riesgo cardiovascular. Las guías de práctica clínica del INS/MINSA recomiendan:",
+      keywords: ["presion", "hipertension", "corazon", "cardiovascular", "colesterol", "sal", "sodio", "arterial", "trigliceridos"],
+      respuesta: "La hipertensión arterial es uno de los principales factores de riesgo cardiovascular. Las guías de práctica clínica del INS y MINSA recomiendan:",
       pasos: [
         "<strong>Control periódico:</strong> Mide tu presión arterial al menos una vez al año en un establecimiento de salud, incluso si no presentas síntomas.",
-        "<strong>Alimentación cardiosaludable:</strong> Reduce el consumo de sal (menos de 5 g al día), evita alimentos procesados o embutidos y aumenta el consumo de frutas, verduras y potasio natural.",
-        "<strong>Actividad física:</strong> Realiza al menos 150 minutos semanales de actividad aeróbica moderada y mantén adherencia estricta si ya tienes medicación antihipertensiva recetada."
+        "<strong>Alimentación cardiosaludable:</strong> Reduce el consumo de sal a menos de 5 gramos al día, evita embutidos y procesados, y aumenta frutas y verduras.",
+        "<strong>Actividad física:</strong> Realiza al menos 150 minutos semanales de actividad aeróbica moderada y mantén adherencia estricta si ya tienes medicación recetada."
       ],
-      fuente: "INS / CETS (Guía Técnica N° 006-INS/CETS-2026 - Hipertensión Arterial) · OPS"
+      fuente: "INS / CETS (Guía Técnica Hipertensión Arterial) · OPS"
     },
     {
       id: "diabetes_glucosa",
       tema: "prevencion",
       categoria: "Prevención y Control Clínico",
-      keywords: ["diabetes", "azucar", "glucosa", "insulina", "sed", "orinar"],
+      keywords: ["diabetes", "azucar", "glucosa", "insulina", "sed", "orinar", "prediabetes"],
       respuesta: "Para prevenir o controlar la diabetes mellitus tipo 2, las guías clínicas oficiales establecen pautas claras de detección y estilo de vida:",
       pasos: [
         "<strong>Tamizaje preventivo:</strong> Realiza un examen de glucosa en ayunas si tienes sobrepeso, antecedentes familiares o más de 40 años.",
-        "<strong>Hábitos alimentarios:</strong> Reemplaza bebidas azucaradas por agua pura, prioriza carbohidratos complejos (menestras, cereales integrales) y evita el sedentarismo.",
+        "<strong>Hábitos alimentarios:</strong> Reemplaza bebidas azucaradas por agua pura, prioriza carbohidratos complejos como menestras y cereales integrales, y evita el sedentarismo.",
         "<strong>Signos de alerta:</strong> Sed excesiva, aumento en la frecuencia urinaria, fatiga persistente o pérdida de peso inexplicable requieren evaluación médica."
       ],
-      fuente: "MINSA - Guía de Práctica Clínica para Diabetes Mellitus Tipo 2 · MedlinePlus (NIH)"
+      fuente: "MINSA - Guía de Práctica Clínica Diabetes Mellitus · MedlinePlus (NIH)"
     },
     {
       id: "anemia_hierro",
       tema: "prevencion",
       categoria: "Prevención y Nutrición",
-      keywords: ["anemia", "hierro", "hemoglobina", "cansancio", "palidez", "sangrecita", "higado de res", "sulfato ferroso"],
+      keywords: ["anemia", "hierro", "hemoglobina", "cansancio", "palidez", "sangrecita", "sulfato ferroso", "debilidad"],
       respuesta: "La anemia por deficiencia de hierro afecta el desarrollo cognitivo y la energía física. El MINSA y el INS recomiendan:",
       pasos: [
         "<strong>Alimentos ricos en hierro hemínico:</strong> Consume al menos 3 veces por semana sangrecita, bazo, hígado, bofe, carnes rojas o pescado oscuro.",
-        "<strong>Mejorar la absorción:</strong> Acompaña las menestras (lentejas, frijoles) con fuentes de vitamina C (limón, naranja, camu camu) y evita tomar café, té o mates inmediatamente después de comer.",
-        "<strong>Suplementación gratuita:</strong> Niños menores de 3 años, adolescentes mujeres y gestantes reciben suplementación preventiva de hierro de forma gratuita en los centros de salud del MINSA."
+        "<strong>Mejorar la absorción:</strong> Acompaña las menestras con fuentes de vitamina C como limón o naranja y evita tomar café, té o mates inmediatamente después de comer.",
+        "<strong>Suplementación gratuita:</strong> Niños menores de 3 años, adolescentes mujeres y gestantes reciben suplementación preventiva de hierro gratuita en los centros de salud."
       ],
-      fuente: "MINSA - Norma Técnica para el Manejo Terapéutico y Preventivo de la Anemia · INS / CENAN"
+      fuente: "MINSA - Norma Técnica Prevención de la Anemia · INS / CENAN"
     },
     {
       id: "dengue_sintomas_prevencion",
       tema: "prevencion",
       categoria: "Prevención",
-      keywords: ["dengue", "zancudo", "mosquito", "mosquitos", "fiebre", "alarma", "agua", "recipientes"],
+      keywords: ["dengue", "zancudo", "mosquito", "mosquitos", "alarma", "agua", "recipientes", "picadura"],
       respuesta: "El dengue es una infección viral transmitida por el zancudo <em>Aedes aegypti</em>. Las guías epidemiológicas indican medidas de prevención y detección temprana de signos de alarma:",
       pasos: [
         "<strong>Prevención en casa:</strong> Lava, escobilla y tapa herméticamente los recipientes donde almacenas agua; elimina llantas, botellas o floreros con agua estancada.",
-        "<strong>Signos de alarma (acudir de inmediato al centro de salud):</strong> Dolor abdominal intenso y continuo, vómitos persistentes, sangrado de encías o nariz, somnolencia o irritabilidad.",
-        "<strong>Advertencia farmacológica:</strong> Ante sospecha de dengue, <strong>nunca tomes ibuprofeno, naproxeno ni aspirina</strong> porque aumentan el riesgo de hemorragia; acude a evaluación médica."
+        "<strong>Signos de alarma:</strong> Dolor abdominal intenso y continuo, vómitos persistentes, sangrado de encías o nariz, somnolencia o irritabilidad requieren acudir de inmediato a emergencias.",
+        "<strong>Advertencia farmacológica:</strong> Ante sospecha de dengue, <strong>nunca tomes ibuprofeno, naproxeno ni aspirina</strong> porque aumentan el riesgo de hemorragia."
       ],
-      fuente: "CDC Perú (MINSA) · OPS - Guías para la Atención de Enfermos con Dengue · DIGEMID"
+      fuente: "CDC Perú (MINSA) · OPS · DIGEMID"
     },
     {
       id: "prevencion_respiratoria",
       tema: "prevencion",
       categoria: "Prevención",
-      keywords: ["prevencion", "prevenir", "gripe", "neumonia", "resfriado", "tos", "lavado", "manos", "enfermedades"],
-      respuesta: "Para prevenir infecciones respiratorias agudas como la gripe estacional y la neumonía, las autoridades sanitarias recomiendan:",
+      keywords: ["prevencion", "prevenir", "gripe", "neumonia", "resfriado", "tos", "lavado", "manos", "enfermedades", "asma", "alergia", "garganta"],
+      respuesta: "Para prevenir infecciones respiratorias agudas como gripe estacional, resfriados y neumonía, las autoridades sanitarias recomiendan:",
       pasos: [
-        "<strong>Inmunización anual:</strong> Aplícate la vacuna contra la influenza cada año y contra el neumococo según tu grupo de riesgo o edad.",
-        "<strong>Higiene y ventilación:</strong> Lávate las manos con agua y jabón durante al menos 20 segundos, cubre tu boca y nariz al toser con el antebrazo y mantén ventilados los ambientes cerrados."
+        "<strong>Inmunización anual:</strong> Aplícate la vacuna contra la influenza cada año y contra el neumococo según tu edad o condición de riesgo.",
+        "<strong>Higiene y ventilación:</strong> Lávate las manos con agua y jabón durante al menos 20 segundos, cubre tu boca y nariz al toser con el antebrazo y ventila los espacios cerrados."
       ],
-      fuente: "OMS · MINSA - Dirección General de Intervenciones Estratégicas en Salud Pública (DGIESP)"
+      fuente: "OMS · MINSA - DGIESP · MedlinePlus (NIH)"
+    },
+    {
+      id: "infeccion_urinaria",
+      tema: "prevencion",
+      categoria: "Prevención y Atención Clínica",
+      keywords: ["urinaria", "orina", "ardor", "cistitis", "rinon", "vejiga", "infeccion urinaria"],
+      respuesta: "Las infecciones del tracto urinario requieren evaluación médica para confirmar el agente causante e indicar el tratamiento adecuado:",
+      pasos: [
+        "<strong>Medidas preventivas:</strong> Mantén una hidratación adecuada con agua pura a lo largo del día, no retengas la orina por periodos prolongados y mantén una higiene íntima adecuada.",
+        "<strong>No te automediques:</strong> Evita tomar antibióticos sin receta o examen de orina, ya que generan resistencia bacteriana.",
+        "<strong>Signos de alarma:</strong> Si hay fiebre, escalofríos, náuseas o dolor en la espalda baja, acude de inmediato a un establecimiento de salud."
+      ],
+      fuente: "MedlinePlus (NIH) · MINSA · OPS"
+    },
+    {
+      id: "gastritis_digestion",
+      tema: "prevencion",
+      categoria: "Prevención y Nutrición",
+      keywords: ["gastritis", "estomago", "acidez", "reflujo", "ardor estomacal", "digestion", "nauseas", "diarrea", "hidratacion"],
+      respuesta: "Para cuidar la salud digestiva y prevenir cuadros de gastritis o deshidratación gastrointestinal, las guías clínicas recomiendan:",
+      pasos: [
+        "<strong>Hábitos alimentarios:</strong> Respeta horarios regulares de comida, mastica bien, reduce irritantes como café en exceso, ají, alcohol y frituras.",
+        "<strong>Cuidado con analgésicos:</strong> El uso frecuente de antiinflamatorios como ibuprofeno o naproxeno sin supervisión médica irrita la mucosa gástrica.",
+        "<strong>En caso de diarrea:</strong> Prioriza la hidratación constante con Sales de Rehidratación Oral disponibles gratuitamente en los centros de salud."
+      ],
+      fuente: "MedlinePlus (NIH) · INS / CENAN · MINSA"
+    },
+    {
+      id: "salud_mental",
+      tema: "servicios",
+      categoria: "Salud Mental y Servicios",
+      keywords: ["estres", "ansiedad", "depresion", "tristeza", "insomnio", "sueno", "mental", "psicologia", "emocional", "panico"],
+      respuesta: "El cuidado de la salud mental es parte integral del bienestar. El MINSA cuenta con una red gratuita de Centros de Salud Mental Comunitaria y orientación psicológica:",
+      pasos: [
+        "<strong>Orientación gratuita 24/7:</strong> Llama al <strong>113, opción 5</strong> para recibir consejería psicológica confidencial desde cualquier lugar del país.",
+        "<strong>Higiene del sueño y autocuidado:</strong> Mantén horarios regulares para dormir, realiza actividad física diaria y limita el consumo de cafeína y pantallas antes de acostarte.",
+        "<strong>Atención presencial:</strong> Acude con tu DNI a tu centro de salud para ser referido a un Centro de Salud Mental Comunitaria cercano."
+      ],
+      fuente: "MINSA - Dirección de Salud Mental · OMS"
+    },
+    {
+      id: "fiebre_dolor",
+      tema: "medicamentos",
+      categoria: "Atención Primaria y Medicamentos",
+      keywords: ["fiebre", "temperatura", "calentura", "dolor", "cabeza", "migrana", "cuerpo"],
+      respuesta: "La fiebre es una respuesta natural del organismo frente a una infección. Las guías clínicas de atención primaria recomiendan:",
+      pasos: [
+        "<strong>Medidas físicas e hidratación:</strong> Mantente bien hidratado con agua o líquidos claros, usa ropa ligera y ventila la habitación.",
+        "<strong>Evaluación médica:</strong> Si la fiebre dura más de 48 horas, supera los 39 °C o se acompaña de dolor intenso, rigidez o manchas en la piel, acude a consulta médica.",
+        "<strong>Precaución con medicamentos:</strong> No combines distintos analgésicos por cuenta propia ni superes la dosis máxima indicada por un profesional."
+      ],
+      fuente: "MedlinePlus (NIH) · DIGEMID · MINSA"
     },
     {
       id: "medicamentos_seguridad",
@@ -678,7 +729,7 @@
       pasos: [
         "<strong>Si olvidaste una dosis:</strong> Tómala apenas lo recuerdes. Si ya está muy cerca tu siguiente toma programada, omite la dosis olvidada y continúa con tu horario normal.",
         "<strong>Regla de seguridad:</strong> <strong>Nunca dupliques la dosis</strong> para compensar una toma olvidada.",
-        "<strong>Antibióticos:</strong> Solo sirven contra infecciones bacterianas (no contra virus como gripe o resfriado), requieren receta médica y deben completarse exactamente los días indicados.",
+        "<strong>Antibióticos:</strong> Solo sirven contra infecciones bacterianas, requieren receta médica y deben completarse exactamente los días indicados.",
         "<strong>Conservación:</strong> Verifica la fecha de vencimiento antes de consumir y no guardes medicamentos en lugares húmedos como el baño."
       ],
       fuente: "DIGEMID (Perú) · FDA en Español · MedlinePlus (NIH)"
@@ -687,10 +738,10 @@
       id: "efectos_vacuna",
       tema: "vacunacion",
       categoria: "Vacunación",
-      keywords: ["efecto", "efectos", "secundario", "dolor", "brazo", "hinchazon", "reaccion", "post"],
+      keywords: ["efecto", "efectos", "secundario", "brazo", "hinchazon", "reaccion", "post"],
       respuesta: "Tras recibir una vacuna, es normal que el sistema inmunológico genere una respuesta leve durante las primeras 24 a 48 horas:",
       pasos: [
-        "<strong>Síntomas esperados:</strong> Dolor, enrojecimiento o ligera hinchazón en el brazo, febrícula (< 38 °C) o cansancio leve.",
+        "<strong>Síntomas esperados:</strong> Dolor, enrojecimiento o ligera hinchazón en el brazo, febrícula leve o cansancio transitorio.",
         "<strong>Qué hacer en casa:</strong> Aplica un paño limpio y frío sobre la zona y mantente bien hidratado.",
         "<strong>Cuándo acudir al médico:</strong> Si la fiebre supera los 39 °C o aparece dificultad para respirar, acude de inmediato a un establecimiento de salud."
       ],
@@ -700,13 +751,13 @@
       id: "servicios_salud",
       tema: "servicios",
       categoria: "Servicios de salud",
-      keywords: ["servicios", "sis", "seguro", "citas", "orientacion", "emergencia", "urgencia", "113", "106", "carnet", "certificado", "donde", "dni"],
+      keywords: ["servicios", "sis", "seguro", "citas", "orientacion", "emergencia", "urgencia", "113", "106", "carnet", "certificado", "donde", "dni", "tramite", "hospital", "posta"],
       respuesta: "Puedes recibir orientación médica gratuita, revisar tu carné oficial de vacunas o verificar tu cobertura pública a través de los canales oficiales:",
       pasos: [
-        "<strong>Orientación Médica 24/7:</strong> Llama gratis al <strong>113</strong> (opción 3 para medicina o enfermería) desde cualquier teléfono.",
+        "<strong>Orientación Médica 24/7:</strong> Llama gratis al <strong>113</strong> desde cualquier teléfono para recibir atención en medicina, enfermería, obstetricia o psicología.",
         "<strong>Carné de Vacunación Digital:</strong> Consulta qué vacunas te han aplicado en <em>carnetvacunacion.minsa.gob.pe</em> ingresando tu DNI.",
-        "<strong>Afiliación SIS y Citas:</strong> Acude con tu DNI al establecimiento de salud más cercano a tu domicilio; las vacunas del esquema regular son gratuitas sin importar tu tipo de seguro.",
-        "<strong>Emergencias Médicas:</strong> Ante dificultad para respirar, reacción alérgica severa o dolor intenso, llama al <strong>106 (SAMU)</strong>."
+        "<strong>Afiliación SIS y Citas:</strong> Acude con tu DNI al establecimiento de salud más cercano; las vacunas del esquema regular son gratuitas sin importar tu tipo de seguro.",
+        "<strong>Emergencias Médicas:</strong> Ante dificultad para respirar, reacción alérgica severa o dolor intenso, llama al <strong>106</strong>."
       ],
       fuente: "MINSA · Seguro Integral de Salud (SIS) · Plataforma Digital del Estado Peruano"
     }
@@ -786,21 +837,19 @@
           docRecuperado.fuente
         );
       } else {
-        // Respuesta clínica general respaldada por fuentes oficiales para cualquier otra consulta
         registrarEnHistorial(texto, "Orientación Clínica General");
-        const queryUrl = encodeURIComponent(texto);
         agregarMensajeChat(
-          `De acuerdo con los protocolos de atención primaria y prevención del <strong>MINSA, OMS y MedlinePlus (NIH)</strong>, ante cualquier consulta o condición de salud se recomiendan las siguientes pautas seguras:
+          `De acuerdo con los protocolos de atención primaria y prevención del <strong>MINSA, OMS y MedlinePlus (NIH)</strong>, sobre <em>"${texto}"</em> se recomiendan las siguientes pautas clínicas:
           <div class="action-steps">
             <strong>¿Qué debes hacer?</strong>
             <ul>
-              <li><strong>Evaluación profesional oportuna:</strong> Acude al establecimiento de salud más cercano o llama gratis a la <strong>Línea 113 del MINSA</strong> (atención 24/7 por médicos y enfermeros) para recibir orientación personalizada sobre <em>"${texto}"</em>.</li>
-              <li><strong>Evita la automedicación:</strong> No consumas fármacos, antibióticos ni suplementos sin indicación médica previa, ya que pueden enmascarar síntomas o generar reacciones adversas.</li>
-              <li><strong>Consulta la ficha médica oficial:</strong> Puedes revisar información detallada sobre esta condición en la enciclopedia médica de <a class="ext-link" href="https://medlineplus.gov/spanish/" target="_blank" rel="noopener">MedlinePlus en Español (NIH)</a> o en el portal del <a class="ext-link" href="https://www.gob.pe/minsa" target="_blank" rel="noopener">Ministerio de Salud (MINSA)</a>.</li>
+              <li><strong>Orientación médica gratuita 24/7:</strong> Comunícate sin costo a la <strong>Línea 113 del MINSA</strong> o acude al establecimiento de salud más cercano para una evaluación individualizada.</li>
+              <li><strong>Uso seguro de tratamientos:</strong> Evita la automedicación con fármacos o antibióticos sin receta médica previa.</li>
+              <li><strong>Guía clínica oficial:</strong> Puedes ampliar la ficha médica completa de esta condición en <a class="ext-link" href="https://medlineplus.gov/spanish/" target="_blank" rel="noopener">MedlinePlus en Español (NIH)</a> o en el portal oficial del <a class="ext-link" href="https://www.gob.pe/minsa" target="_blank" rel="noopener">MINSA</a>.</li>
             </ul>
           </div>`,
           'bot',
-          "MINSA (Línea 113) · OMS · MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.)"
+          "MINSA (Línea 113) · OMS · MedlinePlus (NIH)"
         );
       }
     }, 250);
